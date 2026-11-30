@@ -1,0 +1,3906 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Case n°16 • Grand Chat de Noël LEGO 3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #14110f;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= BARRE HUD MINIMALISTE ================= */
+        .hud-bar {
+            height: 46px;
+            padding: 0 12px;
+            background: rgba(20, 17, 15, 0.94);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 40;
+            gap: 8px;
+        }
+
+        .hud-badge {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.82rem;
+            background: #991b1b;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 8px;
+            border: 1px solid #facc15;
+            white-space: nowrap;
+        }
+
+        .hud-hint {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #fef3c7;
+            text-align: center;
+            flex: 1;
+            line-height: 1.2;
+        }
+
+        .hud-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        .hud-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 8px;
+            padding: 4px 9px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .hud-btn.active {
+            background: #f59e0b;
+            color: #14110f;
+            border-color: #fde68a;
+        }
+
+        .viewport-stage {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* ================= ÉTAPE 0 : CADEAU DE NOËL ================= */
+        .gift-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 42%, #2c1d18 0%, #16100e 75%, #0b0807 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 35;
+            padding: 20px;
+            text-align: center;
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        .gift-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.05);
+        }
+
+        .gift-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.85rem;
+            color: #fde68a;
+            margin-bottom: 6px;
+        }
+
+        .gift-sub {
+            font-size: 0.85rem;
+            color: #d6d3d1;
+            margin-bottom: 24px;
+            max-width: 340px;
+        }
+
+        .gift-box-3d {
+            width: 190px;
+            height: 190px;
+            position: relative;
+            cursor: pointer;
+            animation: giftFloat 2s infinite ease-in-out;
+        }
+
+        @keyframes giftFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .gift-body {
+            position: absolute;
+            bottom: 0;
+            left: 12px;
+            width: 166px;
+            height: 136px;
+            background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+            border-radius: 10px;
+            border: 2px solid #fca5a5;
+            box-shadow: 0 24px 44px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+
+        .gift-body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 26px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #fde047, #ca8a04, #fde047);
+        }
+
+        .gift-lid {
+            position: absolute;
+            top: 22px;
+            left: 4px;
+            width: 182px;
+            height: 40px;
+            background: linear-gradient(135deg, #15803d, #14532d);
+            border-radius: 9px;
+            border: 2px solid #86efac;
+            z-index: 2;
+            transition: transform 0.5s ease, opacity 0.45s ease;
+        }
+
+        .gift-lid::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 26px;
+            transform: translateX(-50%);
+            background: #eab308;
+        }
+
+        .gift-bow {
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.1rem;
+            z-index: 3;
+            transition: transform 0.5s ease, opacity 0.4s ease;
+        }
+
+        .gift-box-3d.unwrapping .gift-lid {
+            transform: translateY(-85px) rotate(-14deg);
+            opacity: 0;
+        }
+
+        .gift-box-3d.unwrapping .gift-bow {
+            transform: translateX(-50%) translateY(-105px);
+            opacity: 0;
+        }
+
+        /* ================= CARTE DE CONSIGNES INTERACTIVE ================= */
+        .welcome-guide-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 8, 7, 0.76);
+            backdrop-filter: blur(6px);
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .welcome-guide-overlay.open {
+            display: flex;
+            animation: popFade 0.32s ease-out;
+        }
+
+        @keyframes popFade {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .welcome-guide-card {
+            width: min(440px, 94vw);
+            background: linear-gradient(180deg, #fffdf9 0%, #faf4e6 100%);
+            color: #1c1917;
+            border: 2px solid #78350f;
+            border-radius: 20px;
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.82);
+            overflow: hidden;
+        }
+
+        .wg-header {
+            background: linear-gradient(135deg, #14532d 0%, #991b1b 100%);
+            color: #fff;
+            padding: 14px 18px;
+            border-bottom: 3px solid #facc15;
+        }
+
+        .wg-kicker {
+            font-size: 0.66rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #fde68a;
+            font-weight: 800;
+        }
+
+        .wg-header h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+
+        .wg-body {
+            padding: 15px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            font-size: 0.79rem;
+            line-height: 1.42;
+            color: #292524;
+        }
+
+        .wg-tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            background: #ffffff;
+            border: 1px solid #e7d8be;
+            border-radius: 11px;
+            padding: 8px 10px;
+        }
+
+        .wg-tip-ico {
+            font-size: 1.05rem;
+            line-height: 1.2;
+        }
+
+        .wg-footer {
+            padding: 12px 18px 16px;
+            text-align: center;
+        }
+
+        .btn-wg-start {
+            width: 100%;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #14110f;
+            border: 1.5px solid #fef08a;
+            border-radius: 12px;
+            padding: 11px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.94rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(217, 119, 6, 0.3);
+        }
+
+        /* ================= CANVAS 3D ================= */
+        canvas#room3DCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        canvas#room3DCanvas:active {
+            cursor: grabbing;
+        }
+
+        /* ================= BARRE D'ACTIONS EN BAS ================= */
+        .room-floating-bar {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 20;
+            background: rgba(20, 17, 15, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 6px 10px;
+            border-radius: 999px;
+            backdrop-filter: blur(8px);
+        }
+
+        .pill-action {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .pill-action.highlight {
+            background: #f59e0b;
+            color: #14110f;
+            border-color: #fde68a;
+        }
+
+        .pill-action.recap-accent {
+            background: linear-gradient(135deg, #15803d, #166534);
+            color: #fff;
+            border-color: #86efac;
+        }
+
+        /* ================= CARNET LEGO OFFICIEL REALISTE (10 PAGES) ================= */
+        .side-booklet-panel {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: min(306px, 56vw);
+            max-height: calc(100% - 72px);
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            color: #0f172a;
+            border: 2px solid #cbd5e1;
+            border-left: 12px solid #dc2626;
+            border-radius: 6px 16px 16px 6px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.72), inset 4px 0 10px rgba(15, 23, 42, 0.08);
+            z-index: 24;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .side-booklet-panel.open {
+            display: flex;
+        }
+
+        .lego-manual-topbar {
+            background: linear-gradient(90deg, #0055bf 0%, #0284c7 100%);
+            color: #ffffff;
+            padding: 7px 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid #facc15;
+        }
+
+        .lego-brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.03em;
+        }
+
+        .lego-red-square {
+            background: #e3000b;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.66rem;
+            padding: 2px 5px;
+            border-radius: 3px;
+            border: 1.5px solid #facc15;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+        }
+
+        .book-close-mini {
+            background: rgba(255, 255, 255, 0.92);
+            color: #0f172a;
+            border: none;
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-weight: 800;
+            font-size: 0.66rem;
+            cursor: pointer;
+        }
+
+        .book-panel-body {
+            padding: 10px 12px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            background-image: radial-gradient(#e2e8f0 0.75px, transparent 0.75px);
+            background-size: 12px 12px;
+        }
+
+        .lego-step-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .lego-big-step-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1;
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+
+        .lego-big-step-num small {
+            font-size: 0.68rem;
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        .lego-bag-callout {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f1f5f9;
+            border: 1.5px solid #94a3b8;
+            border-radius: 8px;
+            padding: 3px 8px;
+            font-size: 0.66rem;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .lego-bag-callout .bag-num-circle {
+            background: #14532d;
+            color: #ffffff;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.62rem;
+        }
+
+        .book-status-tag {
+            font-size: 0.62rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        .book-status-tag.active-step {
+            background: #fef08a;
+            color: #854d0e;
+            border: 1px solid #facc15;
+        }
+
+        .book-status-tag.locked-step {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .book-status-tag.done-step {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        /* Encadré bleu officiel LEGO de pièces requises */
+        .lego-parts-callout-box {
+            background: #e0f2fe;
+            border: 2px solid #0284c7;
+            border-radius: 10px;
+            padding: 6px 8px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .lego-parts-callout-title {
+            font-size: 0.6rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #0369a1;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .book-parts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .book-part-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: #ffffff;
+            border: 1px solid #bae6fd;
+            border-radius: 7px;
+            padding: 4px 7px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .book-part-item.next-required {
+            border: 1.5px solid #dc2626;
+            background: #fef2f2;
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.14);
+        }
+
+        .lego-part-qty {
+            background: #0284c7;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.62rem;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        /* Zone Schéma Isométrique 3D avec flèches rouges d'assemblage */
+        .book-diagram-box {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+        }
+
+        canvas#manualDiagramCanvas {
+            width: 100%;
+            max-width: 268px;
+            height: 158px;
+            display: block;
+        }
+
+        .book-step-caption {
+            font-size: 0.66rem;
+            color: #334155;
+            background: #f8fafc;
+            border-top: 1px dashed #cbd5e1;
+            width: 100%;
+            padding: 4px 6px 2px;
+            line-height: 1.28;
+        }
+
+        .book-nav-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            border-top: 1.5px solid #cbd5e1;
+            background: #f1f5f9;
+        }
+
+        .book-page-turn-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 6px;
+            font-size: 0.69rem;
+            font-weight: 800;
+            color: #0055bf;
+            cursor: pointer;
+        }
+
+        .book-page-turn-btn:disabled {
+            color: #94a3b8;
+            cursor: default;
+        }
+
+        .book-page-folio {
+            font-size: 0.64rem;
+            font-weight: 800;
+            color: #475569;
+            padding: 0 6px;
+        }
+
+        /* ================= POPUP SACHET ================= */
+        .sachet-choice-pop {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #faf6eb;
+            color: #1c1917;
+            border: 2px solid #14532d;
+            border-radius: 16px;
+            padding: 16px;
+            width: min(290px, 85vw);
+            text-align: center;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+            z-index: 30;
+            display: none;
+        }
+
+        .sachet-choice-pop.open {
+            display: block;
+        }
+
+        .sachet-choice-pop h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .sachet-choice-pop p {
+            font-size: 0.76rem;
+            color: #57534e;
+            margin-bottom: 12px;
+        }
+
+        .pop-btn-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-pop-put {
+            flex: 1;
+            padding: 9px;
+            border-radius: 9px;
+            border: 1px solid #cbd5e1;
+            background: #e7e5e4;
+            color: #1c1917;
+            font-weight: 700;
+            font-size: 0.76rem;
+            cursor: pointer;
+        }
+
+        .btn-pop-open {
+            flex: 1;
+            padding: 9px;
+            border-radius: 9px;
+            border: none;
+            background: #15803d;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.76rem;
+            cursor: pointer;
+        }
+
+        /* ================= ÉCRAN D'ANIMATION "OBJET DÉCOUVERT" (CHAT + RÉCOMPENSE LEGO) ================= */
+        .discovery-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 45%, #2b1912 0%, #120c09 65%, #070504 100%);
+            z-index: 75;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .discovery-overlay.open {
+            display: flex;
+            animation: discoveryFadeIn 0.45s ease-out;
+        }
+
+        .discovery-overlay.reward-theme {
+            background: radial-gradient(circle at 50% 42%, #3b1320 0%, #1a0b12 65%, #090407 100%);
+        }
+
+        @keyframes discoveryFadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .discovery-sunburst {
+            position: absolute;
+            width: min(640px, 145vw);
+            height: min(640px, 145vw);
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(250, 204, 21, 0.14) 0deg 12deg,
+                transparent 12deg 24deg
+            );
+            border-radius: 50%;
+            animation: spinRays 24s linear infinite;
+            pointer-events: none;
+        }
+
+        .discovery-overlay.reward-theme .discovery-sunburst {
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(251, 113, 133, 0.18) 0deg 12deg,
+                rgba(250, 204, 21, 0.08) 12deg 18deg,
+                transparent 18deg 24deg
+            );
+        }
+
+        @keyframes spinRays {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .discovery-badge {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #14110f;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 999px;
+            border: 1.5px solid #fef08a;
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+            margin-bottom: 8px;
+            animation: popDown 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .discovery-overlay.reward-theme .discovery-badge {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            color: #ffffff;
+            border-color: #fecdd3;
+        }
+
+        .discovery-title {
+            position: relative;
+            z-index: 2;
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2.25rem);
+            color: #fef3c7;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+            margin-bottom: 4px;
+        }
+
+        .discovery-sub {
+            position: relative;
+            z-index: 2;
+            font-size: 0.82rem;
+            color: #e7e5e4;
+            max-width: 440px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .discovery-stage-box {
+            position: relative;
+            z-index: 2;
+            width: min(370px, 84vw);
+            height: min(300px, 44vh);
+            border-radius: 22px;
+            border: 2px solid rgba(253, 224, 71, 0.55);
+            background: radial-gradient(circle at 50% 55%, rgba(251, 191, 36, 0.16), rgba(15, 12, 10, 0.85));
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .discovery-overlay.reward-theme .discovery-stage-box {
+            border-color: rgba(253, 164, 175, 0.65);
+            background: radial-gradient(circle at 50% 55%, rgba(244, 63, 94, 0.22), rgba(18, 9, 13, 0.88));
+        }
+
+        canvas#discoveryCatCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .discovery-actions {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-disc-primary {
+            background: linear-gradient(135deg, #f59e0b, #eab308);
+            color: #14110f;
+            border: 1.5px solid #fef9c3;
+            border-radius: 12px;
+            padding: 11px 18px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
+        }
+
+        .btn-disc-recap {
+            background: linear-gradient(135deg, #15803d, #166534);
+            color: #ffffff;
+            border: 1.5px solid #86efac;
+            border-radius: 12px;
+            padding: 11px 18px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(21, 128, 61, 0.35);
+        }
+
+        .btn-disc-reward {
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            color: #ffffff;
+            border: 1.5px solid #fecdd3;
+            border-radius: 12px;
+            padding: 11px 18px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(225, 29, 72, 0.38);
+        }
+
+        .btn-disc-ghost {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            padding: 11px 15px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        @keyframes popDown {
+            from { opacity: 0; transform: translateY(-12px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ================= BANNIÈRE FINALE + INSPECTEUR 360° ================= */
+        .finish-toast {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: min(278px, 56vw);
+            background: rgba(24, 20, 18, 0.96);
+            border: 1.5px solid #f59e0b;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+            z-index: 25;
+            display: none;
+        }
+
+        .finish-toast.visible {
+            display: block;
+        }
+
+        .finish-toast h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.02rem;
+            color: #fde68a;
+            margin-bottom: 4px;
+        }
+
+        .finish-toast p {
+            font-size: 0.7rem;
+            color: #e7e5e4;
+            margin-bottom: 9px;
+        }
+
+        .finish-actions-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .btn-360-launch {
+            width: 100%;
+            background: #f59e0b;
+            color: #14110f;
+            border: none;
+            border-radius: 9px;
+            padding: 8px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .btn-recap-launch {
+            width: 100%;
+            background: linear-gradient(135deg, #15803d, #166534);
+            color: #ffffff;
+            border: 1px solid #86efac;
+            border-radius: 9px;
+            padding: 8px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .btn-reward-launch {
+            width: 100%;
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            color: #ffffff;
+            border: 1px solid #fecdd3;
+            border-radius: 9px;
+            padding: 8px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
+        }
+
+        .inspector-360-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 40%, #261f1b 0%, #0c0a09 100%);
+            z-index: 60;
+            display: none;
+            flex-direction: column;
+            padding: 14px;
+        }
+
+        .inspector-360-overlay.open {
+            display: flex;
+        }
+
+        .insp-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .insp-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.12rem;
+            color: #fde68a;
+        }
+
+        .insp-top-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .insp-canvas-wrap {
+            flex: 1;
+            position: relative;
+            border: 1.5px solid rgba(253, 230, 138, 0.4);
+            border-radius: 18px;
+            background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.14), rgba(12, 10, 9, 0.94));
+            overflow: hidden;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        .insp-canvas-wrap:active {
+            cursor: grabbing;
+        }
+
+        .insp-drag-badge {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(20, 17, 15, 0.78);
+            border: 1px solid rgba(253, 230, 138, 0.45);
+            color: #fef3c7;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        canvas#inspector360Canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .insp-controls {
+            margin-top: 10px;
+            background: rgba(24, 20, 18, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .insp-slider-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #fde68a;
+        }
+
+        .insp-slider-row span:first-child {
+            min-width: 82px;
+        }
+
+        .insp-slider-row span:last-child {
+            min-width: 40px;
+            text-align: right;
+        }
+
+        .insp-slider-row input[type="range"] {
+            flex: 1;
+            accent-color: #f59e0b;
+        }
+
+        .insp-love-note {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.25rem;
+            color: #fecdd3;
+        }
+
+        /* ================= FICHE RÉCAPITULATIVE PLEIN ÉCRAN (TÉLÉCHARGEABLE) ================= */
+        .recap-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, #fffdf9 0%, #faf4e6 100%);
+            color: #1c1917;
+            z-index: 85;
+            display: none;
+            flex-direction: column;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .recap-modal-overlay.open {
+            display: flex;
+            animation: discoveryFadeIn 0.3s ease-out;
+        }
+
+        .recap-card {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .recap-header {
+            background: linear-gradient(135deg, #14532d 0%, #166534 55%, #991b1b 100%);
+            color: #fff;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid #facc15;
+            flex-shrink: 0;
+        }
+
+        .recap-header-kicker {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #fde68a;
+            font-weight: 800;
+        }
+
+        .recap-header h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.32rem;
+            margin-top: 2px;
+        }
+
+        .recap-close-btn {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            border-radius: 10px;
+            padding: 7px 13px;
+            font-weight: 800;
+            font-size: 0.76rem;
+            cursor: pointer;
+        }
+
+        .recap-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 1060px;
+            width: 100%;
+            margin: 0 auto;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .recap-hero-grid {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 18px;
+            background: #ffffff;
+            border: 1.5px solid #e7d8be;
+            border-radius: 18px;
+            padding: 16px;
+            align-items: center;
+            box-shadow: 0 6px 20px rgba(120, 53, 15, 0.06);
+        }
+
+        @media (max-width: 640px) {
+            .recap-hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .recap-snapshot-frame {
+            background: radial-gradient(circle at 50% 42%, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #fcd34d;
+            border-radius: 14px;
+            padding: 8px;
+            display: flex;
+            justify-content: center;
+        }
+
+        canvas#recapSnapshotCanvas {
+            width: 204px;
+            height: 186px;
+            display: block;
+        }
+
+        .recap-tag-pill {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .recap-model-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.28rem;
+            color: #1c1917;
+            margin-bottom: 5px;
+        }
+
+        .recap-sweet-line {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.45rem;
+            color: #9f1239;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .recap-meta-line {
+            font-size: 0.75rem;
+            color: #57534e;
+            font-weight: 600;
+        }
+
+        .recap-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 640px) {
+            .recap-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .recap-stat-box {
+            background: #ffffff;
+            border: 1.5px solid #e7d8be;
+            border-radius: 14px;
+            padding: 11px 10px;
+            text-align: center;
+        }
+
+        .recap-stat-box .st-ico {
+            font-size: 1.15rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .recap-stat-box .st-lbl {
+            font-size: 0.68rem;
+            color: #78716c;
+            font-weight: 700;
+            display: block;
+        }
+
+        .recap-stat-box .st-val {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.96rem;
+            color: #1c1917;
+        }
+
+        .recap-two-cols {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 760px) {
+            .recap-two-cols {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .recap-steps-section {
+            background: #ffffff;
+            border: 1.5px solid #e7d8be;
+            border-radius: 16px;
+            padding: 14px 16px;
+        }
+
+        .recap-steps-section h4 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.92rem;
+            color: #14532d;
+            margin-bottom: 9px;
+        }
+
+        .recap-steps-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        @media (max-width: 520px) {
+            .recap-steps-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .recap-step-chip {
+            font-size: 0.7rem;
+            background: #faf6eb;
+            border: 1px solid #e7e5e4;
+            border-radius: 8px;
+            padding: 5px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .recap-right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            justify-content: space-between;
+        }
+
+        .recap-reward-banner {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+            border: 1.5px solid #fda4af;
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+
+        .recap-reward-banner h4 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.9rem;
+            color: #9f1239;
+            margin-bottom: 4px;
+        }
+
+        .recap-reward-banner p {
+            font-size: 0.74rem;
+            color: #4c0519;
+            line-height: 1.38;
+        }
+
+        .recap-note-box {
+            background: #fff8eb;
+            border-left: 4px solid #e11d48;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 0.79rem;
+            line-height: 1.48;
+            color: #292524;
+        }
+
+        .recap-sign {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #881337;
+            padding-right: 4px;
+        }
+
+        .recap-footer {
+            background: #f5efe0;
+            border-top: 1.5px solid #d6d3d1;
+            padding: 12px 24px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .btn-dl-photo {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #ffffff;
+            border: 1.5px solid #bae6fd;
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.84rem;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+        }
+
+        .btn-dl-fiche {
+            background: linear-gradient(135deg, #15803d, #166534);
+            color: #ffffff;
+            border: 1.5px solid #fde047;
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.84rem;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(21, 128, 61, 0.28);
+        }
+
+        .btn-recap-secondary {
+            background: #e7e5e4;
+            color: #1c1917;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-weight: 700;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header class="hud-bar">
+        <span class="hud-badge">CASE 16 • NOËL</span>
+        <div class="hud-hint" id="hudHint">Déballe ton cadeau de Noël pour entrer dans la pièce</div>
+        <div class="hud-btns">
+            <button type="button" class="hud-btn active" id="soundToggle">🔊 Son</button>
+            <button type="button" class="hud-btn" id="resetBtn">↺</button>
+        </div>
+    </header>
+
+    <div class="viewport-stage">
+        <!-- ÉTAPE 0 : CADEAU DE NOËL -->
+        <section class="gift-overlay" id="giftOverlay">
+            <h1 class="gift-title">Case n°16 • Grand Chat de Noël LEGO</h1>
+            <p class="gift-sub">Un chat réaliste en briques avec son bonnet de Noël à monter sur ton bureau (5 sachets • 10 pages).</p>
+            <div class="gift-box-3d" id="giftBoxTrigger">
+                <div class="gift-bow">🐱</div>
+                <div class="gift-lid"></div>
+                <div class="gift-body"></div>
+            </div>
+        </section>
+
+        <!-- CONSIGNES INTERACTIVES APRÈS OUVERTURE DE LA BOÎTE -->
+        <div class="welcome-guide-overlay" id="welcomeGuideOverlay">
+            <div class="welcome-guide-card">
+                <div class="wg-header">
+                    <div class="wg-kicker">Mode d'emploi • Atelier LEGO 3D</div>
+                    <h3>🧱 Tu vas construire ton Grand Chat de Noël !</h3>
+                </div>
+                <div class="wg-body">
+                    <div class="wg-tip-item">
+                        <span class="wg-tip-ico">🌍</span>
+                        <div><strong>Tout l'univers est interactif :</strong> clique sur la lampe du bureau pour l'allumer ou l'éteindre, tourne autour de la table à 360° en glissant et zoome à la molette.</div>
+                    </div>
+                    <div class="wg-tip-item">
+                        <span class="wg-tip-ico">📖</span>
+                        <div><strong>Notice officielle LEGO :</strong> ouvre le carnet posé à gauche et suis l'ordre des 10 étapes avec les pièces bleues encadrées.</div>
+                    </div>
+                    <div class="wg-tip-item">
+                        <span class="wg-tip-ico">✂️</span>
+                        <div><strong>5 sachets à déballer :</strong> clique sur un sachet pour verser ses briques sur le bureau, puis glisse-les sur le chat pour les clipser.</div>
+                    </div>
+                    <div class="wg-tip-item">
+                        <span class="wg-tip-ico">🗑️</span>
+                        <div><strong>Range ton plan de travail :</strong> une fois vides, glisse le carton et les sachets plastiques dans la poubelle à droite du bureau.</div>
+                    </div>
+                </div>
+                <div class="wg-footer">
+                    <button type="button" class="btn-wg-start" id="closeWelcomeGuideBtn">C'est parti, à toi de jouer ! ✨</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCÈNE 3D RÉALISTE -->
+        <canvas id="room3DCanvas"></canvas>
+
+        <!-- NOTICE LEGO OFFICIELLE RÉALISTE (10 ÉTAPES • 30 BRIQUES • 5 SACHETS) -->
+        <aside class="side-booklet-panel" id="sideBookletPanel">
+            <div class="lego-manual-topbar">
+                <span class="lego-brand-badge">
+                    <span class="lego-red-square">LEGO</span>
+                    <span>Notice • Set 1624</span>
+                </span>
+                <button type="button" class="book-close-mini" id="closeSideBookBtn">Fermer</button>
+            </div>
+            <div class="book-panel-body">
+                <div class="lego-step-header-row">
+                    <div class="lego-big-step-num">
+                        <span id="bookBigNum">1</span>
+                        <small id="bookTotalPages">/ 10</small>
+                    </div>
+                    <div class="lego-bag-callout">
+                        <span class="bag-num-circle" id="bookBagNum">1</span>
+                        <span>Sachet</span>
+                    </div>
+                    <span class="book-status-tag active-step" id="bookStatusTag">En cours</span>
+                </div>
+
+                <!-- Encadré bleu officiel LEGO des pièces nécessaires -->
+                <div class="lego-parts-callout-box">
+                    <div class="lego-parts-callout-title">
+                        <span>Pièces de l'étape</span>
+                        <span id="bookPartsCount">3 pièces</span>
+                    </div>
+                    <div class="book-parts-list" id="bookPartsList"></div>
+                </div>
+
+                <!-- Schéma d'assemblage isométrique avec flèches rouges LEGO -->
+                <div class="book-diagram-box">
+                    <canvas id="manualDiagramCanvas" width="276" height="164"></canvas>
+                    <div class="book-step-caption" id="bookStepDesc">Suis l'ordre exact des pièces numérotées ci-dessus.</div>
+                </div>
+            </div>
+            <div class="book-nav-row">
+                <button type="button" class="book-page-turn-btn" id="prevPageBtn">◀ Page préc.</button>
+                <span class="book-page-folio" id="bookFolioText">p. 1/10</span>
+                <button type="button" class="book-page-turn-btn" id="nextPageBtn">Page suiv. ▶</button>
+            </div>
+        </aside>
+
+        <!-- POPUP CHOIX SUR UN SACHET -->
+        <div class="sachet-choice-pop" id="sachetChoicePop">
+            <h3 id="sachetPopTitle">Sachet n°1</h3>
+            <p id="sachetPopDesc">Ouvrir ce sachet pour verser les briques sur le bureau, ou le reposer ?</p>
+            <div class="pop-btn-row">
+                <button type="button" class="btn-pop-put" id="putSachetBackBtn">Reposer</button>
+                <button type="button" class="btn-pop-open" id="openSachetNowBtn">✂️ Ouvrir</button>
+            </div>
+        </div>
+
+        <!-- BANNIÈRE FINALE -->
+        <div class="finish-toast" id="finishToast">
+            <h3>🐱 Chat de Noël terminé !</h3>
+            <p>Admire ta construction ou débloque ta récompense surprise.</p>
+            <div class="finish-actions-stack">
+                <button type="button" class="btn-360-launch" id="launch360Btn">🔍 Zoomer & Tourner 360°</button>
+                <button type="button" class="btn-recap-launch" id="launchRecapBtn">📋 Voir le récapitulatif</button>
+                <button type="button" class="btn-reward-launch" id="launchRewardBtn">🎁 Voir ma récompense</button>
+            </div>
+        </div>
+
+        <!-- BARRE D'ACTIONS CAMÉRA -->
+        <div class="room-floating-bar" id="roomFloatingBar" style="display:none;">
+            <button type="button" class="pill-action highlight" id="sitStandBtn">🪑 S'asseoir à la table</button>
+            <button type="button" class="pill-action" id="toggleBookBtn">📖 Notice</button>
+            <button type="button" class="pill-action recap-accent" id="barRecapBtn" style="display:none;">📋 Récapitulatif</button>
+        </div>
+    </div>
+
+    <!-- ANIMATION "OBJET DÉCOUVERT" (CHAT TERMINÉ OU CADEAU LEGO RÉCOMPENSE) -->
+    <section class="discovery-overlay" id="discoveryOverlay">
+        <div class="discovery-sunburst"></div>
+        <div class="discovery-badge" id="discoveryBadge">✨ Nouvel objet découvert • Case n°16</div>
+        <h2 class="discovery-title" id="discoveryTitle">Grand Chat de Noël LEGO</h2>
+        <p class="discovery-sub" id="discoverySub">
+            Toutes les 30 briques des 5 sachets sont assemblées : ton compagnon de Noël est prêt !
+        </p>
+        <div class="discovery-stage-box">
+            <canvas id="discoveryCatCanvas" width="740" height="600"></canvas>
+        </div>
+        <div class="discovery-actions">
+            <button type="button" class="btn-disc-primary" id="discTo360Btn">🔍 Explorer à 360°</button>
+            <button type="button" class="btn-disc-recap" id="discToRecapBtn">📋 Voir le récapitulatif</button>
+            <button type="button" class="btn-disc-reward" id="discToRewardBtn">🎁 Voir ma récompense</button>
+            <button type="button" class="btn-disc-ghost" id="discToDeskBtn">Poser sur le bureau</button>
+        </div>
+    </section>
+
+    <!-- INSPECTEUR 360° & ZOOM -->
+    <section class="inspector-360-overlay" id="inspector360Overlay">
+        <div class="insp-top">
+            <span class="insp-title">Grand Chat de Noël LEGO • Vue 360°</span>
+            <div class="insp-top-actions">
+                <button type="button" class="pill-action recap-accent" id="inspOpenRecapBtn">📋 Récapitulatif</button>
+                <button type="button" class="pill-action highlight" id="close360OverlayBtn">← Retour au bureau</button>
+            </div>
+        </div>
+        <div class="insp-canvas-wrap" id="inspCanvasWrap">
+            <div class="insp-drag-badge">👆 Glisse pour tourner 360° • Molette ou curseur pour zoomer</div>
+            <canvas id="inspector360Canvas"></canvas>
+        </div>
+        <div class="insp-controls">
+            <div class="insp-slider-row">
+                <span>Rotation 360°</span>
+                <input type="range" id="inspAngleSlider" min="0" max="360" value="28">
+                <span id="inspAngleText">28°</span>
+            </div>
+            <div class="insp-slider-row">
+                <span>Inclinaison</span>
+                <input type="range" id="inspPitchSlider" min="20" max="150" value="66">
+                <span id="inspPitchText">66°</span>
+            </div>
+            <div class="insp-slider-row">
+                <span>Zoom</span>
+                <input type="range" id="inspZoomSlider" min="60" max="240" value="124">
+                <span id="inspZoomText">124%</span>
+            </div>
+            <div class="insp-love-note">
+                Un grand chat de Noël construit brique par brique rien que pour toi ❤️
+            </div>
+        </div>
+    </section>
+
+    <!-- FICHE RÉCAPITULATIVE PLEIN ÉCRAN (PHOTO + FICHE TÉLÉCHARGEABLE) -->
+    <section class="recap-modal-overlay" id="recapModalOverlay">
+        <div class="recap-card">
+            <div class="recap-header">
+                <div>
+                    <div class="recap-header-kicker">Trace de construction • Case n°16</div>
+                    <h2>Récapitulatif • Grand Chat de Noël LEGO</h2>
+                </div>
+                <button type="button" class="recap-close-btn" id="closeRecapModalBtn">✕ Fermer</button>
+            </div>
+            <div class="recap-body">
+                <div class="recap-hero-grid">
+                    <div class="recap-snapshot-frame">
+                        <canvas id="recapSnapshotCanvas" width="408" height="372"></canvas>
+                    </div>
+                    <div>
+                        <span class="recap-tag-pill">✅ Construction terminée • 10 / 10 étapes</span>
+                        <div class="recap-model-title">Chat Roux & Blanc • Édition Noël</div>
+                        <div class="recap-sweet-line">
+                            « Pour que tu aies toujours un petit compagnon tout doux à tes côtés, même à distance. »
+                        </div>
+                        <div class="recap-meta-line" id="recapDateMeta">Réalisé le 1 décembre 2026</div>
+                    </div>
+                </div>
+
+                <div class="recap-stats-grid">
+                    <div class="recap-stat-box">
+                        <span class="st-ico">🧱</span>
+                        <span class="st-lbl">Briques assemblées</span>
+                        <span class="st-val" id="recapBricksVal">30 / 30</span>
+                    </div>
+                    <div class="recap-stat-box">
+                        <span class="st-ico">📦</span>
+                        <span class="st-lbl">Sachets ouverts</span>
+                        <span class="st-val" id="recapSachetsVal">5 / 5</span>
+                    </div>
+                    <div class="recap-stat-box">
+                        <span class="st-ico">⏱️</span>
+                        <span class="st-lbl">Temps de montage</span>
+                        <span class="st-val" id="recapDurationVal">—</span>
+                    </div>
+                    <div class="recap-stat-box">
+                        <span class="st-ico">🗑️</span>
+                        <span class="st-lbl">Bureau rangé</span>
+                        <span class="st-val" id="recapTrashVal">0 emballage</span>
+                    </div>
+                </div>
+
+                <div class="recap-two-cols">
+                    <div class="recap-steps-section">
+                        <h4>📖 Les 10 étapes de la notice validées</h4>
+                        <div class="recap-steps-list" id="recapStepsList"></div>
+                    </div>
+                    <div class="recap-right-col">
+                        <div class="recap-reward-banner">
+                            <h4>🎁 Récompense débloquée : Un vrai set LEGO !</h4>
+                            <p>Parce que tu as brillamment monté ce chat en 3D, un véritable coffret LEGO t'attend en cadeau rien que pour toi.</p>
+                        </div>
+                        <div class="recap-note-box">
+                            Chaque brique posée l'une après l'autre ressemble à tous ces moments simples et précieux qu'on partage : ceux qui réchauffent le cœur et qu'on garde en trace de ce Noël ensemble.
+                        </div>
+                        <div class="recap-sign">
+                            Joyeux Noël, mon petit cœur de beurre ❤️
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="recap-footer">
+                <button type="button" class="btn-recap-secondary" id="recapTo360Btn">🔍 Revoir en 360°</button>
+                <button type="button" class="btn-dl-photo" id="downloadPhotoBtn">📸 Enregistrer la photo (PNG)</button>
+                <button type="button" class="btn-dl-fiche" id="downloadRecapCardBtn">📥 Télécharger la fiche récapitulative</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ================= SYNTHÉTISEUR AUDIO =================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudio() {
+            if (!soundEnabled) return null;
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playTone(freqStart, freqEnd, dur, type = 'triangle', vol = 0.18, delay = 0) {
+            const ctx = getAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freqStart, now);
+            if (freqEnd) osc.frequency.exponentialRampToValueAtTime(freqEnd, now + dur);
+            gain.gain.setValueAtTime(vol, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + dur + 0.01);
+        }
+
+        function playNoise(dur, filterFreq, filterType = 'bandpass', vol = 0.22) {
+            const ctx = getAudio();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const len = Math.floor(ctx.sampleRate * dur);
+            const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * (dur * 0.45)));
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const flt = ctx.createBiquadFilter();
+            flt.type = filterType;
+            flt.frequency.setValueAtTime(filterFreq, now);
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(vol, now);
+            gain.gain.exponentialRampToValueAtTime(0.005, now + dur);
+            src.connect(flt).connect(gain).connect(ctx.destination);
+            src.start(now);
+        }
+
+        function sfxGiftOpen() {
+            [392, 493.88, 587.33, 783.99].forEach((f, i) => playTone(f, f * 1.06, 0.24, 'triangle', 0.14, i * 0.07));
+        }
+
+        function sfxLampSwitch(isOn) {
+            playTone(isOn ? 980 : 620, isOn ? 1480 : 410, 0.05, 'sine', 0.22, 0);
+        }
+
+        function sfxChairSit() {
+            playTone(150, 85, 0.2, 'sine', 0.2, 0);
+            playTone(210, 120, 0.15, 'triangle', 0.14, 0.08);
+        }
+
+        function sfxBoxSpill() {
+            [0, 0.07, 0.14, 0.21, 0.28].forEach((d, i) => playTone(250 + i * 75, 85, 0.1, 'triangle', 0.16, d));
+        }
+
+        function sfxSachetTear() {
+            playNoise(0.26, 2600, 'bandpass', 0.26);
+            [0.12, 0.19, 0.25].forEach((d, i) => playTone(1250 + i * 210, 520, 0.055, 'sine', 0.13, d));
+        }
+
+        function sfxPageTurn() {
+            playNoise(0.14, 1500, 'highpass', 0.14);
+        }
+
+        function sfxLegoSnap() {
+            playTone(1120, 220, 0.055, 'triangle', 0.34, 0);
+            playTone(1820, 700, 0.05, 'sine', 0.22, 0.02);
+        }
+
+        function sfxBlocked() {
+            playTone(190, 130, 0.14, 'sawtooth', 0.14, 0);
+        }
+
+        function sfxTrash() {
+            playTone(300, 90, 0.18, 'sine', 0.2, 0);
+        }
+
+        function sfxVictory() {
+            [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, null, 0.45, 'triangle', 0.16, i * 0.09));
+        }
+
+        // ================= MODÈLE DE CHAT RÉALISTE EN 30 BRIQUES =================
+        const catBricks = [
+            // Sachet 1 - Étape 1
+            { id: 'k1',  order: 1,  sachet: 1, step: 1,  name: 'Plaque Base Arrière 6×3',      gx: 1,   gy: 1,   gz: 0,    w: 6, d: 3, h: 0.30, color: '#334155', top: '#475569', side: '#1e293b' },
+            { id: 'k2',  order: 2,  sachet: 1, step: 1,  name: 'Patte Arrière Gauche 2×3',    gx: 1,   gy: 2,   gz: 0.30, w: 2, d: 3, h: 0.65, color: '#b45309', top: '#d97706', side: '#92400e' },
+            { id: 'k3',  order: 3,  sachet: 1, step: 1,  name: 'Patte Arrière Droite 2×3',    gx: 5,   gy: 2,   gz: 0.30, w: 2, d: 3, h: 0.65, color: '#b45309', top: '#d97706', side: '#92400e' },
+
+            // Sachet 1 - Étape 2
+            { id: 'k4',  order: 4,  sachet: 1, step: 2,  name: 'Patte Avant Gauche 1.5×2',    gx: 2.2, gy: 4,   gz: 0.30, w: 1.5, d: 2, h: 0.90, color: '#f1f5f9', top: '#ffffff', side: '#cbd5e1' },
+            { id: 'k5',  order: 5,  sachet: 1, step: 2,  name: 'Patte Avant Droite 1.5×2',    gx: 4.3, gy: 4,   gz: 0.30, w: 1.5, d: 2, h: 0.90, color: '#f1f5f9', top: '#ffffff', side: '#cbd5e1' },
+            { id: 'k6',  order: 6,  sachet: 1, step: 2,  name: 'Bassin Pelage Roux 4×3',       gx: 2,   gy: 1.5, gz: 0.30, w: 4, d: 3, h: 0.90, color: '#d97706', top: '#f59e0b', side: '#b45309' },
+
+            // Sachet 2 - Étape 3
+            { id: 'k7',  order: 7,  sachet: 2, step: 3,  name: 'Ventre Doux Crème 2×2',        gx: 3,   gy: 3.5, gz: 1.20, w: 2, d: 2, h: 1.05, color: '#f8fafc', top: '#ffffff', side: '#e2e8f0' },
+            { id: 'k8',  order: 8,  sachet: 2, step: 3,  name: 'Flanc Gauche Tigré 2×3',      gx: 1.5, gy: 1.5, gz: 1.20, w: 2, d: 3, h: 1.05, color: '#d97706', top: '#f59e0b', side: '#b45309' },
+            { id: 'k9',  order: 9,  sachet: 2, step: 3,  name: 'Flanc Droit Tigré 2×3',       gx: 4.5, gy: 1.5, gz: 1.20, w: 2, d: 3, h: 1.05, color: '#d97706', top: '#f59e0b', side: '#b45309' },
+
+            // Sachet 2 - Étape 4
+            { id: 'k10', order: 10, sachet: 2, step: 4,  name: 'Base Queue Courbée 2×2',     gx: 5.5, gy: 0.5, gz: 0.30, w: 2, d: 2, h: 0.90, color: '#b45309', top: '#d97706', side: '#92400e' },
+            { id: 'k11', order: 11, sachet: 2, step: 4,  name: 'Courbe Queue Haute 1.5×1.5', gx: 6.5, gy: 0.2, gz: 1.20, w: 1.5, d: 1.5, h: 1.25, color: '#d97706', top: '#f59e0b', side: '#b45309' },
+            { id: 'k12', order: 12, sachet: 2, step: 4,  name: 'Pointe Queue Blanche 1.5×1.5',gx: 6.0, gy: 0.2, gz: 2.45, w: 1.5, d: 1.5, h: 0.70, color: '#f8fafc', top: '#ffffff', side: '#cbd5e1' },
+
+            // Sachet 3 - Étape 5
+            { id: 'k13', order: 13, sachet: 3, step: 5,  name: 'Épaules Pelage Roux 4×2.5',  gx: 2,   gy: 1.8, gz: 2.25, w: 4, d: 2.5, h: 0.85, color: '#d97706', top: '#f59e0b', side: '#b45309' },
+            { id: 'k14', order: 14, sachet: 3, step: 5,  name: 'Jabot Blanc Poitrail 2×1.5', gx: 3,   gy: 3.8, gz: 2.25, w: 2, d: 1.5, h: 0.85, color: '#f8fafc', top: '#ffffff', side: '#e2e8f0' },
+            { id: 'k15', order: 15, sachet: 3, step: 5,  name: 'Collier Rouge Velours 4×3',  gx: 2,   gy: 2.0, gz: 3.10, w: 4, d: 3, h: 0.34, color: '#b91c1c', top: '#ef4444', side: '#7f1d1d' },
+
+            // Sachet 3 - Étape 6
+            { id: 'k16', order: 16, sachet: 3, step: 6,  name: 'Grelot Doré Collier 1×1',    gx: 3.5, gy: 4.5, gz: 2.95, w: 1, d: 1, h: 0.42, color: '#eab308', top: '#fef08a', side: '#a16207' },
+            { id: 'k17', order: 17, sachet: 3, step: 6,  name: 'Base Tête Féline 5×3.5',     gx: 1.5, gy: 1.8, gz: 3.44, w: 5, d: 3.5, h: 0.62, color: '#d97706', top: '#f59e0b', side: '#b45309' },
+            { id: 'k18', order: 18, sachet: 3, step: 6,  name: 'Menton Blanc Doux 2×1',      gx: 3,   gy: 4.8, gz: 3.44, w: 2, d: 1, h: 0.38, color: '#f8fafc', top: '#ffffff', side: '#cbd5e1' },
+
+            // Sachet 4 - Étape 7
+            { id: 'k19', order: 19, sachet: 4, step: 7,  name: 'Bajoues Museau Blanc 3×1.5', gx: 2.5, gy: 4.6, gz: 3.82, w: 3, d: 1.5, h: 0.48, color: '#f8fafc', top: '#ffffff', side: '#e2e8f0' },
+            { id: 'k20', order: 20, sachet: 4, step: 7,  name: 'Truffe Rose Féline 1×0.8',   gx: 3.5, gy: 5.5, gz: 4.12, w: 1, d: 0.8, h: 0.28, color: '#f43f5e', top: '#fda4af', side: '#be123c' },
+            { id: 'k21', order: 21, sachet: 4, step: 7,  name: 'Moustaches Fines 5×0.4',     gx: 1.5, gy: 5.1, gz: 3.96, w: 5, d: 0.4, h: 0.16, color: '#e2e8f0', top: '#ffffff', side: '#94a3b8' },
+
+            // Sachet 4 - Étape 8
+            { id: 'k22', order: 22, sachet: 4, step: 8,  name: 'Œil Émeraude Gauche 1×1',    gx: 2.2, gy: 4.7, gz: 4.30, w: 1, d: 1, h: 0.56, color: '#065f46', top: '#34d399', side: '#022c22', isEye: true },
+            { id: 'k23', order: 23, sachet: 4, step: 8,  name: 'Œil Émeraude Droit 1×1',     gx: 4.8, gy: 4.7, gz: 4.30, w: 1, d: 1, h: 0.56, color: '#065f46', top: '#34d399', side: '#022c22', isEye: true },
+            { id: 'k24', order: 24, sachet: 4, step: 8,  name: 'Front Pelage Tigré 5×3',     gx: 1.5, gy: 1.8, gz: 4.06, w: 5, d: 3, h: 0.84, color: '#d97706', top: '#f59e0b', side: '#b45309' },
+
+            // Sachet 5 - Étape 9
+            { id: 'k25', order: 25, sachet: 5, step: 9,  name: 'Oreille Pointue Gauche',     gx: 1.5, gy: 2.4, gz: 4.90, w: 1.6, d: 1.6, h: 0.85, color: '#b45309', top: '#fda4af', side: '#92400e', isEar: 'left' },
+            { id: 'k26', order: 26, sachet: 5, step: 9,  name: 'Oreille Pointue Droite',     gx: 4.9, gy: 2.4, gz: 4.90, w: 1.6, d: 1.6, h: 0.85, color: '#b45309', top: '#fda4af', side: '#92400e', isEar: 'right' },
+            { id: 'k27', order: 27, sachet: 5, step: 9,  name: 'Sommet Crâne Doux 2×2.5',    gx: 3,   gy: 2.0, gz: 4.90, w: 2, d: 2.5, h: 0.42, color: '#d97706', top: '#f59e0b', side: '#b45309' },
+
+            // Sachet 5 - Étape 10
+            { id: 'k28', order: 28, sachet: 5, step: 10, name: 'Rebord Fourrure Blanc 2.6×2.6', gx: 2.7, gy: 2.0, gz: 5.32, w: 2.6, d: 2.6, h: 0.36, color: '#f8fafc', top: '#ffffff', side: '#cbd5e1' },
+            { id: 'k29', order: 29, sachet: 5, step: 10, name: 'Bonnet Rouge Noël 1.8×1.8',   gx: 3.1, gy: 2.1, gz: 5.68, w: 1.8, d: 1.8, h: 0.68, color: '#dc2626', top: '#f87171', side: '#991b1b', isHatCone: true },
+            { id: 'k30', order: 30, sachet: 5, step: 10, name: 'Pompon Blanc Neige 1×1',     gx: 3.6, gy: 1.8, gz: 6.36, w: 1, d: 1, h: 0.42, color: '#ffffff', top: '#ffffff', side: '#e2e8f0' }
+        ];
+
+        const stepsInfo = [
+            { step: 1,  sachet: 1, title: 'Base & pattes arrière',   desc: 'Clipse la plaque de base (1) puis les deux pattes arrière repliées (2, 3).' },
+            { step: 2,  sachet: 1, title: 'Pattes avant blanches',   desc: 'Ajoute les pattes avant blanches (4, 5) et le bassin roux (6).' },
+            { step: 3,  sachet: 2, title: 'Torse élancé & ventre',   desc: 'Ouvre le Sachet 2 : assemble le ventre blanc (7) et les flancs tigrés (8, 9).' },
+            { step: 4,  sachet: 2, title: 'Queue courbée en S',      desc: 'Forme la queue gracieuse (10, 11) terminée par son bout blanc (12).' },
+            { step: 5,  sachet: 3, title: 'Poitrail & collier',      desc: 'Ouvre le Sachet 3 : fixe les épaules (13), le jabot (14) et le collier rouge (15).' },
+            { step: 6,  sachet: 3, title: 'Grelot & mâchoire',      desc: 'Accroche le grelot doré (16), la base de la tête (17) et le menton (18).' },
+            { step: 7,  sachet: 4, title: 'Museau & moustaches',     desc: 'Ouvre le Sachet 4 : pose les bajoues (19), la truffe rose (20) et les moustaches (21).' },
+            { step: 8,  sachet: 4, title: 'Yeux émeraude & front',   desc: 'Fixe les deux yeux émeraude (22, 23) puis le front tigré (24).' },
+            { step: 9,  sachet: 5, title: 'Oreilles pointues',       desc: 'Ouvre le Sachet 5 : pose les oreilles pointues (25, 26) et le crâne (27).' },
+            { step: 10, sachet: 5, title: 'Bonnet de Noël & pompon', desc: 'Termine avec la fourrure blanche (28), le bonnet rouge (29) et son pompon (30) !' }
+        ];
+
+        // ================= MODÈLE 3D DU COFFRET LEGO RÉCOMPENSE (POUR L'ANIMATION RÉCOMPENSE) =================
+        const rewardGiftBricks = [
+            // Boîte LEGO collector rouge & jaune + ruban doré + mini-trophée brique
+            { id: 'r1', gx: 1, gy: 1, gz: 0,    w: 6, d: 4, h: 0.45, color: '#991b1b', top: '#b91c1c', side: '#7f1d1d' },
+            { id: 'r2', gx: 1, gy: 1, gz: 0.45, w: 6, d: 4, h: 1.50, color: '#dc2626', top: '#ef4444', side: '#991b1b' },
+            // Bandes ruban doré vertical & horizontal
+            { id: 'r3', gx: 3.3, gy: 0.9, gz: 0.45, w: 1.4, d: 4.2, h: 1.52, color: '#eab308', top: '#facc15', side: '#ca8a04' },
+            { id: 'r4', gx: 0.9, gy: 2.3, gz: 0.45, w: 6.2, d: 1.4, h: 1.52, color: '#eab308', top: '#facc15', side: '#ca8a04' },
+            // Couvercle vert sapin & or
+            { id: 'r5', gx: 0.8, gy: 0.8, gz: 1.97, w: 6.4, d: 4.4, h: 0.42, color: '#15803d', top: '#16a34a', side: '#14532d' },
+            { id: 'r6', gx: 3.3, gy: 0.75, gz: 1.97, w: 1.4, d: 4.5, h: 0.44, color: '#facc15', top: '#fef08a', side: '#ca8a04' },
+            // Nœud papillon & étiquette LEGO sur le dessus
+            { id: 'r7', gx: 2.2, gy: 2.2, gz: 2.41, w: 1.4, d: 1.6, h: 0.55, color: '#facc15', top: '#fef08a', side: '#ca8a04' },
+            { id: 'r8', gx: 4.4, gy: 2.2, gz: 2.41, w: 1.4, d: 1.6, h: 0.55, color: '#facc15', top: '#fef08a', side: '#ca8a04' },
+            { id: 'r9', gx: 3.4, gy: 2.4, gz: 2.41, w: 1.2, d: 1.2, h: 0.65, color: '#e11d48', top: '#fb7185', side: '#9f1239' }
+        ];
+
+        // ================= MOTEUR 3D REALISTE =================
+        const canvas = document.getElementById('room3DCanvas');
+        const ctx = canvas.getContext('2d');
+        const hudHint = document.getElementById('hudHint');
+
+        let cameraMode = 'room';
+        let camT = 0;
+        let targetCamT = 0;
+
+        let orbitYawDeg = 0;
+        let orbitPitch = 1.44;
+        let roomZoomFactor = 1.0;
+
+        let deskLampOn = true; // État interactif de la lampe de bureau
+        let lampHitBounds = { x: 0, y: 0, w: 0, h: 0 };
+
+        let giftUnwrapped = false;
+        let boxOpened = false;
+        let welcomeGuideShown = false;
+        let buildStartTime = null;
+        let buildFinishTime = null;
+        let trashedItems = 0;
+        let viewingManualStep = 1;
+        let openedSachets = new Set();
+        let placedBrickIds = new Set();
+        let selectedBrickId = null;
+        let pendingSachetChoice = null;
+        let snapAnim = null;
+
+        let tableProps = [];
+        let looseBricksOnTable = [];
+
+        let activeDrag = null;
+        let pointerDownPos = { x: 0, y: 0 };
+
+        let chairHitPoly = [];
+        let tableHitPoly = [];
+        let trashHitRect = { x: 0, y: 0, w: 0, h: 0 };
+        let modelHitBounds = null;
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width * Math.min(window.devicePixelRatio || 1, 2);
+            canvas.height = rect.height * Math.min(window.devicePixelRatio || 1, 2);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function getNextRequiredBrick() {
+            return catBricks.find(b => !placedBrickIds.has(b.id)) || null;
+        }
+
+        function getActiveConstructionStep() {
+            const nextB = getNextRequiredBrick();
+            return nextB ? nextB.step : 10;
+        }
+
+        function getCameraParams() {
+            const c0 = {
+                eyeX: -0.62,
+                eyeY: 1.38,
+                eyeZ: 3.05,
+                lookX: 0.12,
+                lookY: -0.18,
+                lookZ: 0.0,
+                fov: 540
+            };
+            const rad = (orbitYawDeg * Math.PI) / 180;
+            const radius = 1.56 / roomZoomFactor;
+            const c1 = {
+                eyeX: Math.sin(rad) * radius,
+                eyeY: orbitPitch / Math.pow(roomZoomFactor, 0.55),
+                eyeZ: Math.cos(rad) * radius - 0.04,
+                lookX: 0.0,
+                lookY: 0.16,
+                lookZ: -0.05,
+                fov: 650
+            };
+
+            const t = camT;
+            const baseScale = Math.min(canvas.width, canvas.height) / 560;
+            return {
+                eyeX: c0.eyeX + (c1.eyeX - c0.eyeX) * t,
+                eyeY: c0.eyeY + (c1.eyeY - c0.eyeY) * t,
+                eyeZ: c0.eyeZ + (c1.eyeZ - c0.eyeZ) * t,
+                lookX: c0.lookX + (c1.lookX - c0.lookX) * t,
+                lookY: c0.lookY + (c1.lookY - c0.lookY) * t,
+                lookZ: c0.lookZ + (c1.lookZ - c0.lookZ) * t,
+                fov: (c0.fov + (c1.fov - c0.fov) * t) * baseScale
+            };
+        }
+
+        function projectPoint3D(wx, wy, wz, cam, targetCanvas = canvas) {
+            let fx = cam.lookX - cam.eyeX;
+            let fy = cam.lookY - cam.eyeY;
+            let fz = cam.lookZ - cam.eyeZ;
+            const fLen = Math.hypot(fx, fy, fz) || 1;
+            fx /= fLen; fy /= fLen; fz /= fLen;
+
+            let rx = -fz;
+            let ry = 0;
+            let rz = fx;
+            const rLen = Math.hypot(rx, rz) || 1;
+            rx /= rLen; rz /= rLen;
+
+            const ux = ry * fz - rz * fy;
+            const uy = rz * fx - rx * fz;
+            const uz = rx * fy - ry * fx;
+
+            const dx = wx - cam.eyeX;
+            const dy = wy - cam.eyeY;
+            const dz = wz - cam.eyeZ;
+
+            const cx = dx * rx + dy * ry + dz * rz;
+            const cy = dx * ux + dy * uy + dz * uz;
+            const cz = dx * fx + dy * fy + dz * fz;
+
+            if (cz <= 0.12) return null;
+            const sx = targetCanvas.width / 2 + (cx / cz) * cam.fov;
+            const sy = targetCanvas.height / 2 - (cy / cz) * cam.fov;
+            return { x: sx, y: sy, depth: cz };
+        }
+
+        function screenToTablePlane(sx, sy, cam) {
+            let fx = cam.lookX - cam.eyeX;
+            let fy = cam.lookY - cam.eyeY;
+            let fz = cam.lookZ - cam.eyeZ;
+            const fLen = Math.hypot(fx, fy, fz) || 1;
+            fx /= fLen; fy /= fLen; fz /= fLen;
+
+            let rx = -fz;
+            let ry = 0;
+            let rz = fx;
+            const rLen = Math.hypot(rx, rz) || 1;
+            rx /= rLen; rz /= rLen;
+
+            const ux = ry * fz - rz * fy;
+            const uy = rz * fx - rx * fz;
+            const uz = rx * fy - ry * fx;
+
+            const ndcX = (sx - canvas.width / 2) / cam.fov;
+            const ndcY = (canvas.height / 2 - sy) / cam.fov;
+
+            const dirX = fx + ndcX * rx + ndcY * ux;
+            const dirY = fy + ndcX * ry + ndcY * uy;
+            const dirZ = fz + ndcX * rz + ndcY * uz;
+
+            if (Math.abs(dirY) < 0.001) return { x: 0, z: 0 };
+            const t = -cam.eyeY / dirY;
+            return {
+                x: cam.eyeX + dirX * t,
+                z: cam.eyeZ + dirZ * t
+            };
+        }
+
+        function drawPoly3D(pts3d, cam, fill, stroke = null, lineWidth = 1.2, gCtx = ctx, targetCanvas = canvas) {
+            const proj = pts3d.map(p => projectPoint3D(p[0], p[1], p[2], cam, targetCanvas));
+            if (proj.some(p => !p)) return null;
+            gCtx.beginPath();
+            gCtx.moveTo(proj[0].x, proj[0].y);
+            for (let i = 1; i < proj.length; i++) gCtx.lineTo(proj[i].x, proj[i].y);
+            gCtx.closePath();
+            if (fill) {
+                gCtx.fillStyle = fill;
+                gCtx.fill();
+            }
+            if (stroke) {
+                gCtx.strokeStyle = stroke;
+                gCtx.lineWidth = lineWidth;
+                gCtx.stroke();
+            }
+            return proj;
+        }
+
+        function drawBox3D(x0, y0, z0, x1, y1, z1, cam, colors, gCtx = ctx, targetCanvas = canvas) {
+            const faces = [
+                { pts: [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], c: colors.top, ny: 1, nx: 0, nz: 0 },
+                { pts: [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], c: colors.sideDark || colors.side, ny: -1, nx: 0, nz: 0 },
+                { pts: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], c: colors.front, ny: 0, nx: 0, nz: 1 },
+                { pts: [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], c: colors.front, ny: 0, nx: 0, nz: -1 },
+                { pts: [[x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]], c: colors.side, ny: 0, nx: 1, nz: 0 },
+                { pts: [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], c: colors.side, ny: 0, nx: -1, nz: 0 }
+            ];
+
+            const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2;
+            const visible = faces.filter(f => {
+                const vx = cam.eyeX - cx, vy = cam.eyeY - cy, vz = cam.eyeZ - cz;
+                return (f.nx * vx + f.ny * vy + f.nz * vz) > 0;
+            });
+
+            visible.sort((a, b) => {
+                const da = a.pts.reduce((acc, p) => acc + Math.hypot(p[0] - cam.eyeX, p[1] - cam.eyeY, p[2] - cam.eyeZ), 0);
+                const db = b.pts.reduce((acc, p) => acc + Math.hypot(p[0] - cam.eyeX, p[1] - cam.eyeY, p[2] - cam.eyeZ), 0);
+                return db - da;
+            });
+
+            visible.forEach(f => {
+                drawPoly3D(f.pts, cam, f.c, colors.stroke || 'rgba(15, 23, 42, 0.28)', colors.lineWidth || 1.0, gCtx, targetCanvas);
+            });
+        }
+
+        // ================= RENDU BRIQUE LEGO ABS + PIÈCES SPÉCIALES =================
+        function drawLegoBrick3D(wx, wy, wz, brick, cam, opts = {}) {
+            const gCtx = opts.gCtx || ctx;
+            const targetCanvas = opts.targetCanvas || canvas;
+            const studSize = opts.studSize || 0.068;
+            const bw = brick.w * studSize;
+            const bd = brick.d * studSize;
+            const bh = brick.h * (studSize * 1.12);
+
+            const x0 = wx - bw / 2;
+            const x1 = wx + bw / 2;
+            const z0 = wz - bd / 2;
+            const z1 = wz + bd / 2;
+            const y0 = wy;
+            const y1 = wy + bh;
+
+            if (opts.isGhost) {
+                const topPts = [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]];
+                const botPts = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]];
+                gCtx.save();
+                gCtx.setLineDash([4, 4]);
+                drawPoly3D(
+                    topPts,
+                    cam,
+                    opts.isNextRequired ? 'rgba(239, 68, 68, 0.26)' : 'rgba(255, 255, 255, 0.06)',
+                    opts.isNextRequired ? '#fca5a5' : 'rgba(255, 255, 255, 0.35)',
+                    opts.isNextRequired ? 2.2 : 1.2,
+                    gCtx,
+                    targetCanvas
+                );
+                for (let i = 0; i < 4; i++) {
+                    const pA = projectPoint3D(topPts[i][0], topPts[i][1], topPts[i][2], cam, targetCanvas);
+                    const pB = projectPoint3D(botPts[i][0], botPts[i][1], botPts[i][2], cam, targetCanvas);
+                    if (pA && pB) {
+                        gCtx.beginPath();
+                        gCtx.moveTo(pA.x, pA.y);
+                        gCtx.lineTo(pB.x, pB.y);
+                        gCtx.stroke();
+                    }
+                }
+                gCtx.restore();
+                return;
+            }
+
+            if (!opts.skipShadow) {
+                drawPoly3D(
+                    [[x0 - 0.008, y0 + 0.001, z0 - 0.008], [x1 + 0.014, y0 + 0.001, z0 - 0.008], [x1 + 0.014, y0 + 0.001, z1 + 0.014], [x0 - 0.008, y0 + 0.001, z1 + 0.014]],
+                    cam,
+                    'rgba(0, 0, 0, 0.22)',
+                    null,
+                    1,
+                    gCtx,
+                    targetCanvas
+                );
+            }
+
+            if (brick.isEar) {
+                const apexX = brick.isEar === 'left' ? x0 + bw * 0.25 : x1 - bw * 0.25;
+                const apexZ = (z0 + z1) / 2;
+                const basePts = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]];
+                const facesEar = [
+                    { pts: [basePts[0], basePts[1], [apexX, y1, apexZ]], c: brick.side },
+                    { pts: [basePts[1], basePts[2], [apexX, y1, apexZ]], c: brick.color },
+                    { pts: [basePts[2], basePts[3], [apexX, y1, apexZ]], c: brick.color },
+                    { pts: [basePts[3], basePts[0], [apexX, y1, apexZ]], c: brick.side }
+                ];
+                facesEar.sort((a, b) => {
+                    const da = a.pts.reduce((acc, p) => acc + Math.hypot(p[0] - cam.eyeX, p[1] - cam.eyeY, p[2] - cam.eyeZ), 0);
+                    const db = b.pts.reduce((acc, p) => acc + Math.hypot(p[0] - cam.eyeX, p[1] - cam.eyeY, p[2] - cam.eyeZ), 0);
+                    return db - da;
+                });
+                facesEar.forEach(fe => drawPoly3D(fe.pts, cam, fe.c, 'rgba(0,0,0,0.34)', 1.0, gCtx, targetCanvas));
+                const inX0 = x0 + bw * 0.24, inX1 = x1 - bw * 0.24;
+                drawPoly3D(
+                    [[inX0, y0 + bh * 0.14, z1 + 0.001], [inX1, y0 + bh * 0.14, z1 + 0.001], [apexX, y1 - bh * 0.12, (z1 + apexZ) / 2]],
+                    cam,
+                    '#fda4af',
+                    null,
+                    1,
+                    gCtx,
+                    targetCanvas
+                );
+                return;
+            }
+
+            if (brick.isHatCone) {
+                const inset = bw * 0.22;
+                const topFaces = [
+                    { pts: [[x0 + inset, y1, z0 + inset], [x1 - inset, y1, z0 + inset], [x1 - inset, y1, z1 - inset], [x0 + inset, y1, z1 - inset]], c: brick.top },
+                    { pts: [[x0, y0, z1], [x1, y0, z1], [x1 - inset, y1, z1 - inset], [x0 + inset, y1, z1 - inset]], c: brick.color },
+                    { pts: [[x0, y0, z0], [x1, y0, z0], [x1 - inset, y1, z0 + inset], [x0 + inset, y1, z0 + inset]], c: brick.color },
+                    { pts: [[x1, y0, z0], [x1, y0, z1], [x1 - inset, y1, z1 - inset], [x1 - inset, y1, z0 + inset]], c: brick.side },
+                    { pts: [[x0, y0, z0], [x0, y0, z1], [x0 + inset, y1, z1 - inset], [x0 + inset, y1, z0 + inset]], c: brick.side }
+                ];
+                topFaces.sort((a, b) => {
+                    const da = a.pts.reduce((acc, p) => acc + Math.hypot(p[0] - cam.eyeX, p[1] - cam.eyeY, p[2] - cam.eyeZ), 0);
+                    const db = b.pts.reduce((acc, p) => acc + Math.hypot(p[0] - cam.eyeX, p[1] - cam.eyeY, p[2] - cam.eyeZ), 0);
+                    return db - da;
+                });
+                topFaces.forEach(tf => drawPoly3D(tf.pts, cam, tf.c, 'rgba(0,0,0,0.34)', 1.0, gCtx, targetCanvas));
+                return;
+            }
+
+            drawBox3D(x0, y0, z0, x1, y1, z1, cam, {
+                top: brick.top,
+                front: brick.color,
+                side: brick.side,
+                stroke: opts.isSelected ? '#fde047' : 'rgba(0, 0, 0, 0.34)',
+                lineWidth: opts.isSelected ? 2.0 : 0.9
+            }, gCtx, targetCanvas);
+
+            if (brick.isEye) {
+                const eyeCenter = projectPoint3D(wx, (y0 + y1) / 2, z1 + 0.002, cam, targetCanvas);
+                const eyeEdge = projectPoint3D(x1, (y0 + y1) / 2, z1 + 0.002, cam, targetCanvas);
+                if (eyeCenter && eyeEdge && cam.eyeZ > z1) {
+                    const r = Math.max(3, Math.abs(eyeEdge.x - eyeCenter.x) * 0.72);
+                    gCtx.save();
+                    gCtx.beginPath();
+                    gCtx.ellipse(eyeCenter.x, eyeCenter.y, r * 0.44, r * 0.85, 0, 0, Math.PI * 2);
+                    gCtx.fillStyle = '#090d16';
+                    gCtx.fill();
+
+                    gCtx.beginPath();
+                    gCtx.arc(eyeCenter.x - r * 0.25, eyeCenter.y - r * 0.32, Math.max(1.2, r * 0.24), 0, Math.PI * 2);
+                    gCtx.fillStyle = '#ffffff';
+                    gCtx.fill();
+                    gCtx.restore();
+                }
+            }
+
+            const studH = studSize * 0.21;
+            const studR = studSize * 0.28;
+            const studs = [];
+            const cols = Math.max(1, Math.round(brick.w));
+            const rows = Math.max(1, Math.round(brick.d));
+            for (let ix = 0; ix < cols; ix++) {
+                for (let iz = 0; iz < rows; iz++) {
+                    const sx = x0 + ((ix + 0.5) / cols) * bw;
+                    const sz = z0 + ((iz + 0.5) / rows) * bd;
+                    const pBase = projectPoint3D(sx, y1, sz, cam, targetCanvas);
+                    const pTop = projectPoint3D(sx, y1 + studH, sz, cam, targetCanvas);
+                    const pEdge = projectPoint3D(sx + studR, y1 + studH, sz, cam, targetCanvas);
+                    if (pBase && pTop && pEdge) {
+                        const radPx = Math.max(1.5, Math.abs(pEdge.x - pTop.x));
+                        studs.push({ pBase, pTop, radPx, depth: pTop.depth });
+                    }
+                }
+            }
+            studs.sort((a, b) => b.depth - a.depth);
+            studs.forEach(st => {
+                gCtx.beginPath();
+                gCtx.ellipse(st.pBase.x, st.pBase.y, st.radPx, st.radPx * 0.62, 0, 0, Math.PI * 2);
+                gCtx.fillStyle = brick.side;
+                gCtx.fill();
+
+                gCtx.beginPath();
+                gCtx.ellipse(st.pTop.x, st.pTop.y, st.radPx, st.radPx * 0.62, 0, 0, Math.PI * 2);
+                gCtx.fillStyle = brick.top;
+                gCtx.fill();
+                gCtx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+                gCtx.lineWidth = 0.8;
+                gCtx.stroke();
+            });
+        }
+
+        // ================= RENDU SACHET PLASTIQUE POLYBAG HYPER-RÉALISTE =================
+        function drawRealisticLegoPolybag3D(prop, cam) {
+            const w = 0.27;
+            const d = prop.torn ? 0.22 : 0.34;
+            const hMax = prop.torn ? 0.013 : 0.040;
+            const x0 = prop.wx - w / 2, x1 = prop.wx + w / 2;
+            const z0 = prop.wz - d / 2, z1 = prop.wz + d / 2;
+            const crimpSize = 0.024;
+
+            drawPoly3D(
+                [[x0 + 0.008, 0.001, z0 + 0.008], [x1 + 0.016, 0.001, z0 + 0.008], [x1 + 0.016, 0.001, z1 + 0.016], [x0 + 0.008, 0.001, z1 + 0.016]],
+                cam,
+                'rgba(0, 0, 0, 0.26)'
+            );
+
+            drawPoly3D(
+                [[x0, 0.002, z0], [x1, 0.002, z0], [x1, 0.002, z1], [x0, 0.002, z1]],
+                cam,
+                'rgba(226, 232, 240, 0.28)'
+            );
+
+            if (!prop.torn) {
+                const insideBricks = catBricks.filter(b => b.sachet === prop.num);
+                const offsets = [
+                    { dx: -0.052, dz: -0.058 },
+                    { dx: 0.050, dz: -0.012 },
+                    { dx: -0.020, dz: 0.064 }
+                ];
+                insideBricks.slice(0, 3).forEach((ib, idx) => {
+                    const off = offsets[idx % offsets.length];
+                    drawLegoBrick3D(prop.wx + off.dx, 0.004, prop.wz + off.dz, ib, cam, {
+                        studSize: 0.032
+                    });
+                });
+            }
+
+            const crimpColor = 'rgba(241, 245, 249, 0.62)';
+            const crimpStroke = 'rgba(255, 255, 255, 0.78)';
+            drawPoly3D(
+                [[x0, 0.003, z0], [x1, 0.003, z0], [x1, 0.003, z0 + crimpSize], [x0, 0.003, z0 + crimpSize]],
+                cam,
+                crimpColor,
+                crimpStroke,
+                0.9
+            );
+            if (!prop.torn) {
+                drawPoly3D(
+                    [[x0, 0.003, z1 - crimpSize], [x1, 0.003, z1 - crimpSize], [x1, 0.003, z1], [x0, 0.003, z1]],
+                    cam,
+                    crimpColor,
+                    crimpStroke,
+                    0.9
+                );
+            } else {
+                drawPoly3D(
+                    [
+                        [x0, 0.004, z1 - crimpSize],
+                        [x1, 0.004, z1 - crimpSize],
+                        [x1, 0.006, z1 - 0.004],
+                        [prop.wx + 0.045, 0.005, z1 - 0.014],
+                        [prop.wx - 0.035, 0.007, z1 - 0.002],
+                        [x0, 0.005, z1 - 0.012]
+                    ],
+                    cam,
+                    'rgba(226, 232, 240, 0.5)',
+                    'rgba(255, 255, 255, 0.85)',
+                    1.0
+                );
+            }
+
+            const iz0 = z0 + crimpSize;
+            const iz1 = z1 - crimpSize;
+            const insetX = 0.022;
+            const insetZ = 0.022;
+
+            drawPoly3D(
+                [[x0, 0.003, iz0], [x0 + insetX, hMax, iz0 + insetZ], [x0 + insetX, hMax, iz1 - insetZ], [x0, 0.003, iz1]],
+                cam,
+                'rgba(248, 250, 252, 0.26)',
+                'rgba(255, 255, 255, 0.45)',
+                0.7
+            );
+            drawPoly3D(
+                [[x1, 0.003, iz0], [x1 - insetX, hMax, iz0 + insetZ], [x1 - insetX, hMax, iz1 - insetZ], [x1, 0.003, iz1]],
+                cam,
+                'rgba(226, 232, 240, 0.30)',
+                'rgba(255, 255, 255, 0.45)',
+                0.7
+            );
+            drawPoly3D(
+                [[x0, 0.003, iz1], [x1, 0.003, iz1], [x1 - insetX, hMax, iz1 - insetZ], [x0 + insetX, hMax, iz1 - insetZ]],
+                cam,
+                'rgba(241, 245, 249, 0.24)',
+                'rgba(255, 255, 255, 0.4)',
+                0.7
+            );
+            drawPoly3D(
+                [[x0, 0.003, iz0], [x1, 0.003, iz0], [x1 - insetX, hMax, iz0 + insetZ], [x0 + insetX, hMax, iz0 + insetZ]],
+                cam,
+                'rgba(241, 245, 249, 0.24)',
+                'rgba(255, 255, 255, 0.4)',
+                0.7
+            );
+            drawPoly3D(
+                [[x0 + insetX, hMax, iz0 + insetZ], [x1 - insetX, hMax, iz0 + insetZ], [x1 - insetX, hMax, iz1 - insetZ], [x0 + insetX, hMax, iz1 - insetZ]],
+                cam,
+                prop.torn ? 'rgba(226, 232, 240, 0.25)' : 'rgba(255, 255, 255, 0.18)',
+                'rgba(255, 255, 255, 0.65)',
+                0.9
+            );
+
+            drawPoly3D(
+                [
+                    [x0 + 0.04, hMax + 0.0005, iz0 + 0.025],
+                    [x0 + 0.07, hMax + 0.0005, iz0 + 0.025],
+                    [x1 - 0.05, hMax + 0.0005, iz1 - 0.03],
+                    [x1 - 0.08, hMax + 0.0005, iz1 - 0.03]
+                ],
+                cam,
+                'rgba(255, 255, 255, 0.46)'
+            );
+
+            const labelProj = projectPoint3D(prop.wx - 0.045, hMax + 0.001, prop.wz - 0.055, cam);
+            if (labelProj) {
+                ctx.save();
+                ctx.translate(labelProj.x, labelProj.y);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+                ctx.beginPath();
+                ctx.roundRect(-13, -11, 26, 22, 3);
+                ctx.fill();
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 1.1;
+                ctx.stroke();
+
+                ctx.fillStyle = '#14532d';
+                ctx.fillRect(-13, -11, 26, 4);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '800 12px "Plus Jakarta Sans"';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(String(prop.num), 0, 2.5);
+                ctx.restore();
+            }
+
+            if (prop.torn && camT > 0.45) {
+                const pTag = projectPoint3D(prop.wx, hMax + 0.04, prop.wz, cam);
+                if (pTag) drawCleanTag(pTag.x, pTag.y - 4, `Sachet ${prop.num} vide (→ poubelle)`);
+            }
+        }
+
+        // ================= RENDU DE LA CHAMBRE RÉALISTE + LAMPE INTERACTIVE =================
+        function renderRoomAndTableScene() {
+            const W = canvas.width;
+            const H = canvas.height;
+            ctx.clearRect(0, 0, W, H);
+
+            camT += (targetCamT - camT) * 0.14;
+            if (Math.abs(targetCamT - camT) < 0.002) camT = targetCamT;
+            const cam = getCameraParams();
+
+            const wallGrad = ctx.createLinearGradient(0, 0, 0, H);
+            if (deskLampOn) {
+                wallGrad.addColorStop(0, '#3a332d');
+                wallGrad.addColorStop(0.55, '#2b2520');
+                wallGrad.addColorStop(1, '#181411');
+            } else {
+                wallGrad.addColorStop(0, '#19171c');
+                wallGrad.addColorStop(0.55, '#121014');
+                wallGrad.addColorStop(1, '#09080a');
+            }
+            ctx.fillStyle = wallGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            const floorY = -0.82;
+            drawPoly3D(
+                [[-4.5, floorY, -2.65], [4.5, floorY, -2.65], [4.5, floorY + 0.14, -2.65], [-4.5, floorY + 0.14, -2.65]],
+                cam,
+                '#1c1917'
+            );
+
+            drawPoly3D(
+                [[-4.5, floorY, -2.65], [4.5, floorY, -2.65], [4.5, floorY, 4.2], [-4.5, floorY, 4.2]],
+                cam,
+                deskLampOn ? '#4a3222' : '#2d1e14'
+            );
+            for (let px = -4.0; px <= 4.0; px += 0.45) {
+                drawPoly3D(
+                    [[px, floorY + 0.001, -2.65], [px + 0.015, floorY + 0.001, -2.65], [px + 0.015, floorY + 0.001, 4.2], [px, floorY + 0.001, 4.2]],
+                    cam,
+                    'rgba(20, 12, 6, 0.35)'
+                );
+            }
+
+            if (camT < 0.85) {
+                drawPoly3D(
+                    [[-2.35, 0.25, -2.62], [-0.45, 0.25, -2.62], [-0.45, 1.72, -2.62], [-2.35, 1.72, -2.62]],
+                    cam,
+                    deskLampOn ? 'rgba(254, 249, 195, 0.24)' : 'rgba(147, 197, 253, 0.16)',
+                    '#57534e',
+                    4
+                );
+                drawPoly3D([[-1.42, 0.25, -2.61], [-1.38, 0.25, -2.61], [-1.38, 1.72, -2.61], [-1.42, 1.72, -2.61]], cam, '#44403c');
+                drawPoly3D([[-2.35, 0.96, -2.61], [-0.45, 0.96, -2.61], [-0.45, 1.0, -2.61], [-2.35, 1.0, -2.61]], cam, '#44403c');
+            }
+
+            drawPoly3D(
+                [[-1.82, floorY + 0.002, -1.15], [1.82, floorY + 0.002, -1.15], [1.82, floorY + 0.002, 1.15], [-1.82, floorY + 0.002, 1.15]],
+                cam,
+                'rgba(0, 0, 0, 0.38)'
+            );
+
+            const trX0 = 1.92, trX1 = 2.38, trZ0 = -0.22, trZ1 = 0.22, trY0 = floorY, trY1 = -0.24;
+            drawBox3D(trX0, trY0, trZ0, trX1, trY1, trZ1, cam, {
+                top: '#1e293b',
+                front: '#334155',
+                side: '#0f172a',
+                stroke: 'rgba(148, 163, 184, 0.45)'
+            });
+            const trTopProj = projectPoint3D((trX0 + trX1) / 2, trY1 + 0.04, (trZ0 + trZ1) / 2, cam);
+            if (trTopProj) {
+                trashHitRect = { x: trTopProj.x - 40, y: trTopProj.y - 28, w: 80, h: 70 };
+                ctx.save();
+                ctx.font = '700 11px "Plus Jakarta Sans"';
+                ctx.fillStyle = '#e2e8f0';
+                ctx.textAlign = 'center';
+                ctx.fillText(`🗑️ Poubelle (${trashedItems})`, trTopProj.x, trTopProj.y - 10);
+                ctx.restore();
+            }
+
+            [[-1.55, -0.92], [1.55, -0.92], [-1.55, 0.92], [1.55, 0.92]].forEach(([lx, lz]) => {
+                drawBox3D(lx - 0.065, floorY, lz - 0.065, lx + 0.065, -0.07, lz + 0.065, cam, {
+                    top: '#452712',
+                    front: '#5c3417',
+                    side: '#3b200d'
+                });
+            });
+
+            drawBox3D(-1.7, -0.07, -1.05, 1.7, 0.0, 1.05, cam, {
+                top: deskLampOn ? '#c68b53' : '#7a5230',
+                front: deskLampOn ? '#8f5826' : '#573416',
+                side: deskLampOn ? '#6e4119' : '#40250e',
+                stroke: '#4a2a0e',
+                lineWidth: 1.6
+            });
+            for (let wz = -0.88; wz <= 0.88; wz += 0.22) {
+                drawPoly3D(
+                    [[-1.66, 0.001, wz], [1.66, 0.001, wz], [1.66, 0.001, wz + 0.012], [-1.66, 0.001, wz + 0.012]],
+                    cam,
+                    'rgba(92, 52, 23, 0.14)'
+                );
+            }
+
+            // LAMPE DE BUREAU INTERACTIVE (CLIC POUR ALLUMER / ÉTEINDRE)
+            drawBox3D(-1.48, 0, -0.86, -1.22, 0.03, -0.64, cam, { top: '#27272a', front: '#18181b', side: '#09090b' });
+            drawBox3D(-1.37, 0.03, -0.77, -1.33, 0.42, -0.73, cam, { top: '#52525b', front: '#3f3f46', side: '#27272a' });
+            drawBox3D(-1.37, 0.39, -0.77, -1.08, 0.43, -0.58, cam, {
+                top: deskLampOn ? '#f59e0b' : '#3f3f46',
+                front: deskLampOn ? '#d97706' : '#27272a',
+                side: '#18181b'
+            });
+            // Ampoule visible sous l'abat-jour
+            drawBox3D(-1.26, 0.36, -0.70, -1.16, 0.39, -0.62, cam, {
+                top: deskLampOn ? '#fef9c3' : '#52525b',
+                front: deskLampOn ? '#fde047' : '#3f3f46',
+                side: deskLampOn ? '#facc15' : '#27272a'
+            });
+
+            const lampHeadProj = projectPoint3D(-1.25, 0.36, -0.68, cam);
+            if (lampHeadProj) {
+                lampHitBounds = { x: lampHeadProj.x - 45, y: lampHeadProj.y - 38, w: 90, h: 110 };
+                if (deskLampOn) {
+                    const glow = ctx.createRadialGradient(lampHeadProj.x, lampHeadProj.y + 15, 6, lampHeadProj.x + 40, lampHeadProj.y + 80, 190);
+                    glow.addColorStop(0, 'rgba(254, 240, 138, 0.32)');
+                    glow.addColorStop(0.5, 'rgba(253, 224, 71, 0.11)');
+                    glow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                    ctx.fillStyle = glow;
+                    ctx.fillRect(0, 0, W, H);
+                }
+                if (camT > 0.45) {
+                    drawCleanTag(lampHeadProj.x, lampHeadProj.y - 26, deskLampOn ? '💡 Lampe allumée' : '🌑 Lampe éteinte');
+                }
+            }
+
+            if (deskLampOn) {
+                drawPoly3D(
+                    [[-0.95, 0.002, -0.62], [0.75, 0.002, -0.62], [0.75, 0.002, 0.52], [-0.95, 0.002, 0.52]],
+                    cam,
+                    'rgba(254, 243, 199, 0.11)'
+                );
+            }
+
+            const tCorners = [
+                projectPoint3D(-1.7, 0, -1.05, cam),
+                projectPoint3D(1.7, 0, -1.05, cam),
+                projectPoint3D(1.7, 0, 1.05, cam),
+                projectPoint3D(-1.7, 0, 1.05, cam)
+            ];
+            tableHitPoly = tCorners.every(Boolean) ? tCorners : [];
+
+            drawPoly3D(
+                [[-0.48, 0.002, -0.34], [0.48, 0.002, -0.34], [0.48, 0.002, 0.24], [-0.48, 0.002, 0.24]],
+                cam,
+                'rgba(28, 25, 23, 0.32)',
+                'rgba(255, 255, 255, 0.25)',
+                1.2
+            );
+
+            const chX0 = -0.34, chX1 = 0.34, chZ0 = 0.88, chZ1 = 1.42;
+            [
+                [chX0 + 0.05, chZ0 + 0.05], [chX1 - 0.05, chZ0 + 0.05],
+                [chX0 + 0.05, chZ1 - 0.05], [chX1 - 0.05, chZ1 - 0.05]
+            ].forEach(([cx, cz]) => {
+                drawBox3D(cx - 0.032, floorY, cz - 0.032, cx + 0.032, -0.42, cz + 0.032, cam, {
+                    top: '#27272a', front: '#18181b', side: '#09090b'
+                });
+            });
+            drawBox3D(chX0, -0.42, chZ0, chX1, -0.35, chZ1, cam, {
+                top: '#57534e', front: '#44403c', side: '#292524', stroke: '#78716c'
+            });
+            drawBox3D(chX0, -0.35, chZ1 - 0.06, chX1, 0.26, chZ1, cam, {
+                top: '#57534e', front: '#44403c', side: '#292524', stroke: '#78716c'
+            });
+
+            const chProj = [
+                projectPoint3D(chX0, 0.26, chZ1, cam),
+                projectPoint3D(chX1, 0.26, chZ1, cam),
+                projectPoint3D(chX1, -0.42, chZ0, cam),
+                projectPoint3D(chX0, -0.42, chZ0, cam)
+            ];
+            chairHitPoly = chProj.every(Boolean) ? chProj : [];
+
+            if (cameraMode === 'room' && camT < 0.3) {
+                const badgePos = projectPoint3D(0, 0.42, 1.15, cam);
+                if (badgePos) {
+                    drawCleanTag(badgePos.x, badgePos.y, '🪑 Cliquer sur la chaise ou la table pour s’installer');
+                }
+            }
+
+            renderRealisticTableProps3D(cam);
+
+            const sortedLoose = [...looseBricksOnTable].sort((a, b) => {
+                const pa = projectPoint3D(a.wx, 0, a.wz, cam);
+                const pb = projectPoint3D(b.wx, 0, b.wz, cam);
+                return (pb ? pb.depth : 0) - (pa ? pa.depth : 0);
+            });
+
+            sortedLoose.forEach(item => {
+                const brickData = catBricks.find(b => b.id === item.brickId);
+                if (!brickData || placedBrickIds.has(brickData.id)) return;
+                const isSel = selectedBrickId === brickData.id;
+                drawLegoBrick3D(item.wx, isSel ? 0.032 : 0.0, item.wz, brickData, cam, {
+                    studSize: 0.064,
+                    isSelected: isSel
+                });
+            });
+
+            renderCatAssembly3D(cam);
+
+            // Assombrissement subtil d'ambiance quand la lampe du bureau est éteinte
+            if (!deskLampOn) {
+                ctx.fillStyle = 'rgba(6, 8, 16, 0.28)';
+                ctx.fillRect(0, 0, W, H);
+            }
+
+            requestAnimationFrame(renderRoomAndTableScene);
+        }
+
+        function drawCleanTag(x, y, text) {
+            ctx.save();
+            ctx.font = '700 11px "Plus Jakarta Sans"';
+            const padX = 10;
+            const w = ctx.measureText(text).width + padX * 2;
+            const h = 24;
+            ctx.fillStyle = 'rgba(20, 17, 15, 0.82)';
+            ctx.strokeStyle = 'rgba(253, 230, 138, 0.65)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.roundRect(x - w / 2, y - h / 2, w, h, 999);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#fef3c7';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, x, y);
+            ctx.restore();
+        }
+
+        function renderRealisticTableProps3D(cam) {
+            const sortedProps = [...tableProps].sort((a, b) => {
+                const pa = projectPoint3D(a.wx, 0, a.wz, cam);
+                const pb = projectPoint3D(b.wx, 0, b.wz, cam);
+                return (pb ? pb.depth : 0) - (pa ? pa.depth : 0);
+            });
+
+            sortedProps.forEach(prop => {
+                if (prop.type === 'box') {
+                    const w = prop.opened ? 0.44 : 0.62;
+                    const d = prop.opened ? 0.34 : 0.46;
+                    const h = prop.opened ? 0.055 : 0.14;
+                    const x0 = prop.wx - w / 2, x1 = prop.wx + w / 2;
+                    const z0 = prop.wz - d / 2, z1 = prop.wz + d / 2;
+
+                    drawPoly3D([[x0 - 0.01, 0.001, z0 - 0.01], [x1 + 0.02, 0.001, z0 - 0.01], [x1 + 0.02, 0.001, z1 + 0.02], [x0 - 0.01, 0.001, z1 + 0.02]], cam, 'rgba(0,0,0,0.32)');
+
+                    if (!prop.opened) {
+                        drawBox3D(x0, 0, z0, x1, h, z1, cam, {
+                            top: '#14532d',
+                            front: '#991b1b',
+                            side: '#7f1d1d',
+                            stroke: 'rgba(254, 240, 138, 0.4)',
+                            lineWidth: 1.2
+                        });
+                        drawPoly3D(
+                            [[x0 + 0.03, h + 0.001, z0 + 0.03], [x0 + 0.14, h + 0.001, z0 + 0.03], [x0 + 0.14, h + 0.001, z0 + 0.13], [x0 + 0.03, h + 0.001, z0 + 0.13]],
+                            cam,
+                            '#dc2626',
+                            '#facc15',
+                            1.2
+                        );
+                        const centerLid = projectPoint3D(prop.wx, h + 0.002, prop.wz, cam);
+                        if (centerLid) {
+                            ctx.save();
+                            ctx.font = '700 19px sans-serif';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText('🐱', centerLid.x, centerLid.y);
+                            ctx.restore();
+                        }
+                        const pTag = projectPoint3D(prop.wx, h + 0.06, prop.wz, cam);
+                        if (pTag && camT > 0.45) {
+                            drawCleanTag(pTag.x, pTag.y - 8, '🎁 Boîte Chat de Noël (taper pour ouvrir)');
+                        }
+                    } else {
+                        drawBox3D(x0, 0, z0, x1, h, z1, cam, {
+                            top: '#a87948',
+                            front: '#991b1b',
+                            side: '#7f1d1d',
+                            stroke: '#5c3417',
+                            lineWidth: 1.2
+                        });
+                        const pTag = projectPoint3D(prop.wx, h + 0.05, prop.wz, cam);
+                        if (pTag && camT > 0.45) {
+                            drawCleanTag(pTag.x, pTag.y - 6, '📦 Carton vide (→ poubelle)');
+                        }
+                    }
+                } else if (prop.type === 'booklet') {
+                    const w = 0.30, d = 0.40, h = 0.018;
+                    const x0 = prop.wx - w / 2, x1 = prop.wx + w / 2;
+                    const z0 = prop.wz - d / 2, z1 = prop.wz + d / 2;
+                    drawPoly3D([[x0, 0.001, z0], [x1 + 0.012, 0.001, z0], [x1 + 0.012, 0.001, z1 + 0.012], [x0, 0.001, z1 + 0.012]], cam, 'rgba(0,0,0,0.28)');
+                    drawBox3D(x0, 0, z0, x1, h, z1, cam, {
+                        top: '#ffffff',
+                        front: '#e2e8f0',
+                        side: '#dc2626',
+                        stroke: '#0055bf',
+                        lineWidth: 1.2
+                    });
+                    drawPoly3D(
+                        [[x0 + 0.01, h + 0.001, z0 + 0.01], [x1 - 0.01, h + 0.001, z0 + 0.01], [x1 - 0.01, h + 0.001, z0 + 0.09], [x0 + 0.01, h + 0.001, z0 + 0.09]],
+                        cam,
+                        '#0055bf'
+                    );
+                    const pTag = projectPoint3D(prop.wx, h + 0.05, prop.wz, cam);
+                    if (pTag && camT > 0.45) {
+                        drawCleanTag(pTag.x, pTag.y - 6, '📖 Notice LEGO 10 pages (cliquer)');
+                    }
+                } else if (prop.type === 'sachet') {
+                    drawRealisticLegoPolybag3D(prop, cam);
+                }
+            });
+        }
+
+        // ================= RENDU DU GRAND CHAT DE NOËL EN COURS DE MONTAGE =================
+        function renderCatAssembly3D(cam) {
+            const studSize = 0.068;
+            const originX = 0.0;
+            const originZ = -0.05;
+
+            const placedList = catBricks.filter(b => placedBrickIds.has(b.id));
+            placedList.sort((a, b) => {
+                if (a.gz !== b.gz) return a.gz - b.gz;
+                const wxA = originX + (a.gx + a.w / 2 - 4) * studSize;
+                const wzA = originZ + (a.gy + a.d / 2 - 3) * studSize;
+                const wxB = originX + (b.gx + b.w / 2 - 4) * studSize;
+                const wzB = originZ + (b.gy + b.d / 2 - 3) * studSize;
+                const pA = projectPoint3D(wxA, a.gz * studSize * 1.12, wzA, cam);
+                const pB = projectPoint3D(wxB, b.gz * studSize * 1.12, wzB, cam);
+                return (pB ? pB.depth : 0) - (pA ? pA.depth : 0);
+            });
+
+            placedList.forEach(b => {
+                const wx = originX + (b.gx + b.w / 2 - 4) * studSize;
+                const wz = originZ + (b.gy + b.d / 2 - 3) * studSize;
+                const wy = b.gz * (studSize * 1.12);
+                drawLegoBrick3D(wx, wy, wz, b, cam, { studSize });
+            });
+
+            const nextReq = getNextRequiredBrick();
+            if (nextReq && openedSachets.has(nextReq.sachet)) {
+                const wx = originX + (nextReq.gx + nextReq.w / 2 - 4) * studSize;
+                const wz = originZ + (nextReq.gy + nextReq.d / 2 - 3) * studSize;
+                const wy = nextReq.gz * (studSize * 1.12);
+                drawLegoBrick3D(wx, wy, wz, nextReq, cam, {
+                    studSize,
+                    isGhost: true,
+                    isNextRequired: true
+                });
+            }
+
+            if (snapAnim) {
+                const b = snapAnim.brick;
+                const wx = originX + (b.gx + b.w / 2 - 4) * studSize;
+                const wz = originZ + (b.gy + b.d / 2 - 3) * studSize;
+                const wy = (b.gz + (1 - snapAnim.progress) * 1.6) * (studSize * 1.12);
+                drawLegoBrick3D(wx, wy, wz, b, cam, { studSize });
+            }
+
+            const centerProj = projectPoint3D(originX, 0.28, originZ, cam);
+            if (centerProj) {
+                modelHitBounds = { x: centerProj.x - 140, y: centerProj.y - 125, w: 280, h: 245 };
+            }
+        }
+
+        // ================= ANIMATION "OBJET DÉCOUVERT" (CHAT TERMINÉ OU CADEAU LEGO RÉCOMPENSE) =================
+        const discoveryOverlay = document.getElementById('discoveryOverlay');
+        const discoveryCatCanvas = document.getElementById('discoveryCatCanvas');
+        const discCtx = discoveryCatCanvas.getContext('2d');
+        let discoveryAnimId = null;
+
+        function launchDiscoveryCelebration(mode = 'cat') {
+            const isReward = mode === 'reward';
+            discoveryOverlay.classList.toggle('reward-theme', isReward);
+            document.getElementById('discoveryBadge').textContent = isReward
+                ? '🎁 Récompense débloquée • Cadeau réel'
+                : '✨ Nouvel objet découvert • Case n°16';
+            document.getElementById('discoveryTitle').textContent = isReward
+                ? 'Ton vrai Coffret LEGO en cadeau !'
+                : 'Grand Chat de Noël LEGO';
+            document.getElementById('discoverySub').textContent = isReward
+                ? 'Bravo d’avoir terminé ton chat ! Un véritable set LEGO t’attend rien que pour toi ❤️'
+                : 'Toutes les 30 briques des 5 sachets sont assemblées : ton compagnon de Noël est prêt !';
+
+            document.getElementById('discTo360Btn').style.display = isReward ? 'none' : 'inline-block';
+            document.getElementById('discToRewardBtn').style.display = isReward ? 'none' : 'inline-block';
+
+            discoveryOverlay.classList.add('open');
+            let angle = 0;
+            const startTime = performance.now();
+
+            function loop(now) {
+                if (!discoveryOverlay.classList.contains('open')) return;
+                const elapsed = (now - startTime) / 1000;
+                angle = (elapsed * 44) % 360;
+                const bobPitch = 64 + Math.sin(elapsed * 2.4) * 5;
+                const popZoom = Math.min(126, 68 + elapsed * 92);
+
+                if (isReward) {
+                    drawRewardLegoBoxOnTargetCanvas(discoveryCatCanvas, discCtx, angle, bobPitch, popZoom);
+                } else {
+                    drawCatModelOnTargetCanvas(discoveryCatCanvas, discCtx, angle, bobPitch, popZoom, true);
+                }
+                discoveryAnimId = requestAnimationFrame(loop);
+            }
+            if (discoveryAnimId) cancelAnimationFrame(discoveryAnimId);
+            discoveryAnimId = requestAnimationFrame(loop);
+        }
+
+        function closeDiscoveryOverlay() {
+            discoveryOverlay.classList.remove('open');
+            if (discoveryAnimId) {
+                cancelAnimationFrame(discoveryAnimId);
+                discoveryAnimId = null;
+            }
+        }
+
+        document.getElementById('discTo360Btn').addEventListener('click', () => {
+            closeDiscoveryOverlay();
+            open360Inspector();
+        });
+
+        document.getElementById('discToRecapBtn').addEventListener('click', () => {
+            closeDiscoveryOverlay();
+            openRecapModal();
+        });
+
+        document.getElementById('discToRewardBtn').addEventListener('click', () => {
+            sfxVictory();
+            launchDiscoveryCelebration('reward');
+        });
+
+        document.getElementById('launchRewardBtn').addEventListener('click', () => {
+            sfxVictory();
+            launchDiscoveryCelebration('reward');
+        });
+
+        document.getElementById('discToDeskBtn').addEventListener('click', () => {
+            closeDiscoveryOverlay();
+        });
+
+        // ================= INITIALISATION & INTERACTIONS =================
+        function initTableWithClosedBox() {
+            tableProps = [
+                { id: 'box', type: 'box', wx: 0.0, wz: 0.05, opened: false }
+            ];
+            looseBricksOnTable = [];
+        }
+
+        function spillBoxContentsOnTable() {
+            boxOpened = true;
+            if (!buildStartTime) buildStartTime = Date.now();
+            sfxBoxSpill();
+
+            const boxProp = tableProps.find(p => p.id === 'box');
+            if (boxProp) {
+                boxProp.opened = true;
+                boxProp.wx = -1.16;
+                boxProp.wz = -0.58;
+            }
+
+            tableProps.push({ id: 'booklet', type: 'booklet', wx: -0.98, wz: 0.36 });
+            tableProps.push({ id: 'sachet1', type: 'sachet', num: 1, wx: 0.82, wz: -0.56, torn: false });
+            tableProps.push({ id: 'sachet2', type: 'sachet', num: 2, wx: 1.18, wz: -0.26, torn: false });
+            tableProps.push({ id: 'sachet3', type: 'sachet', num: 3, wx: 0.86, wz: 0.14, torn: false });
+            tableProps.push({ id: 'sachet4', type: 'sachet', num: 4, wx: 1.20, wz: 0.48, torn: false });
+            tableProps.push({ id: 'sachet5', type: 'sachet', num: 5, wx: 0.78, wz: 0.66, torn: false });
+
+            hudHint.textContent = '5 sachets et 10 pages : ouvre la notice LEGO et le Sachet n°1 !';
+
+            if (!welcomeGuideShown) {
+                welcomeGuideShown = true;
+                setTimeout(() => {
+                    document.getElementById('welcomeGuideOverlay').classList.add('open');
+                }, 280);
+            }
+        }
+
+        document.getElementById('closeWelcomeGuideBtn').addEventListener('click', () => {
+            document.getElementById('welcomeGuideOverlay').classList.remove('open');
+            openSideBooklet();
+        });
+
+        function tearOpenSachet(num) {
+            if (openedSachets.has(num)) return;
+            openedSachets.add(num);
+            sfxSachetTear();
+
+            const sProp = tableProps.find(p => p.type === 'sachet' && p.num === num);
+            const baseX = sProp ? sProp.wx : 0.8;
+            const baseZ = sProp ? sProp.wz : 0.2;
+            if (sProp) {
+                sProp.torn = true;
+            }
+
+            const bricksInSachet = catBricks.filter(b => b.sachet === num);
+            bricksInSachet.forEach((b, idx) => {
+                const angle = (idx / bricksInSachet.length) * Math.PI * 2 + 0.4;
+                const bx = Math.max(-1.45, Math.min(1.45, baseX - 0.24 + Math.cos(angle) * 0.22));
+                const bz = Math.max(-0.85, Math.min(0.85, baseZ + 0.16 + Math.sin(angle) * 0.2));
+                looseBricksOnTable.push({
+                    brickId: b.id,
+                    wx: bx,
+                    wz: bz
+                });
+            });
+
+            openSideBooklet();
+            viewingManualStep = getActiveConstructionStep();
+            renderSideBooklet();
+
+            const nextReq = getNextRequiredBrick();
+            if (nextReq) {
+                hudHint.textContent = `Étape ${nextReq.step}/10 : pose la pièce n°${nextReq.order} (${nextReq.name}).`;
+            }
+        }
+
+        function trySnapBrickOntoCat(brickId) {
+            if (snapAnim) return;
+            const brick = catBricks.find(b => b.id === brickId);
+            if (!brick || placedBrickIds.has(brick.id) || !openedSachets.has(brick.sachet)) return;
+
+            const nextReq = getNextRequiredBrick();
+            if (nextReq && brick.id !== nextReq.id) {
+                sfxBlocked();
+                viewingManualStep = nextReq.step;
+                openSideBooklet();
+                hudHint.textContent = `⚠️ Suis l’ordre de la notice : pose d’abord la pièce n°${nextReq.order} (${nextReq.name}) !`;
+                return;
+            }
+
+            snapAnim = { brick, progress: 0 };
+            const t0 = performance.now();
+
+            function step(now) {
+                const p = Math.min(1, (now - t0) / 210);
+                snapAnim.progress = p;
+                if (p < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    snapAnim = null;
+                    placedBrickIds.add(brick.id);
+                    selectedBrickId = null;
+                    looseBricksOnTable = looseBricksOnTable.filter(lb => lb.brickId !== brick.id);
+                    sfxLegoSnap();
+
+                    const upcoming = getNextRequiredBrick();
+                    if (upcoming && upcoming.step !== viewingManualStep) {
+                        viewingManualStep = upcoming.step;
+                        sfxPageTurn();
+                    }
+                    renderSideBooklet();
+
+                    if (!upcoming) {
+                        buildFinishTime = Date.now();
+                        sfxVictory();
+                        document.getElementById('finishToast').classList.add('visible');
+                        document.getElementById('barRecapBtn').style.display = 'inline-block';
+                        hudHint.textContent = 'Grand chat de Noël terminé ! Admire-le à 360°, ouvre le récapitulatif ou ta récompense.';
+                        setTimeout(() => {
+                            launchDiscoveryCelebration('cat');
+                        }, 380);
+                    } else if (!openedSachets.has(upcoming.sachet)) {
+                        hudHint.textContent = `Étape ${upcoming.step}/10 : ouvre maintenant le Sachet n°${upcoming.sachet} pour la pièce n°${upcoming.order}.`;
+                    } else {
+                        hudHint.textContent = `Bien joué ! Pièce suivante : n°${upcoming.order} (${upcoming.name}).`;
+                    }
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        // ================= GESTION DES CLICS, DRAG & ZOOM MOLETTE EN 3D =================
+        function pointInPoly(px, py, poly) {
+            if (!poly || poly.length < 3) return false;
+            let inside = false;
+            for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                const xi = poly[i].x, yi = poly[i].y;
+                const xj = poly[j].x, yj = poly[j].y;
+                const intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi + 0.0001) + xi);
+                if (intersect) inside = !inside;
+            }
+            return inside;
+        }
+
+        function getCanvasCoords(e) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            return {
+                x: (e.clientX - rect.left) * scaleX,
+                y: (e.clientY - rect.top) * scaleY
+            };
+        }
+
+        canvas.addEventListener('wheel', (e) => {
+            if (!giftUnwrapped || cameraMode !== 'seated') return;
+            e.preventDefault();
+            roomZoomFactor = Math.max(0.75, Math.min(2.15, roomZoomFactor - Math.sign(e.deltaY) * 0.1));
+        }, { passive: false });
+
+        canvas.addEventListener('pointerdown', (e) => {
+            if (!giftUnwrapped) return;
+            const pt = getCanvasCoords(e);
+            pointerDownPos = pt;
+            const cam = getCameraParams();
+
+            if (cameraMode === 'room') {
+                if (pointInPoly(pt.x, pt.y, chairHitPoly) || pointInPoly(pt.x, pt.y, tableHitPoly)) {
+                    sitAtTable();
+                }
+                return;
+            }
+
+            const tablePos = screenToTablePlane(pt.x, pt.y, cam);
+
+            for (let i = looseBricksOnTable.length - 1; i >= 0; i--) {
+                const lb = looseBricksOnTable[i];
+                const dist = Math.hypot(tablePos.x - lb.wx, tablePos.z - lb.wz);
+                if (dist < 0.22) {
+                    canvas.setPointerCapture(e.pointerId);
+                    activeDrag = {
+                        kind: 'brick',
+                        ref: lb,
+                        offsetX: lb.wx - tablePos.x,
+                        offsetZ: lb.wz - tablePos.z,
+                        moved: false
+                    };
+                    selectedBrickId = lb.brickId;
+                    return;
+                }
+            }
+
+            for (let i = tableProps.length - 1; i >= 0; i--) {
+                const prop = tableProps[i];
+                const dist = Math.hypot(tablePos.x - prop.wx, tablePos.z - prop.wz);
+                if (dist < 0.28) {
+                    canvas.setPointerCapture(e.pointerId);
+                    activeDrag = {
+                        kind: 'prop',
+                        ref: prop,
+                        offsetX: prop.wx - tablePos.x,
+                        offsetZ: prop.wz - tablePos.z,
+                        moved: false
+                    };
+                    return;
+                }
+            }
+
+            canvas.setPointerCapture(e.pointerId);
+            activeDrag = {
+                kind: 'camera',
+                startX: pt.x,
+                startY: pt.y,
+                baseYaw: orbitYawDeg,
+                basePitch: orbitPitch,
+                moved: false
+            };
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if (!activeDrag) return;
+            const pt = getCanvasCoords(e);
+            if (Math.hypot(pt.x - pointerDownPos.x, pt.y - pointerDownPos.y) > 8) {
+                activeDrag.moved = true;
+            }
+
+            if (activeDrag.kind === 'camera') {
+                const dx = pt.x - activeDrag.startX;
+                const dy = pt.y - activeDrag.startY;
+                orbitYawDeg = ((activeDrag.baseYaw - dx * 0.28) % 360 + 360) % 360;
+                orbitPitch = Math.max(0.45, Math.min(2.15, activeDrag.basePitch + dy * 0.0018));
+                return;
+            }
+
+            const cam = getCameraParams();
+            const tablePos = screenToTablePlane(pt.x, pt.y, cam);
+            const nextX = tablePos.x + activeDrag.offsetX;
+            const nextZ = tablePos.z + activeDrag.offsetZ;
+
+            if (activeDrag.kind === 'brick') {
+                activeDrag.ref.wx = Math.max(-1.55, Math.min(1.55, nextX));
+                activeDrag.ref.wz = Math.max(-0.92, Math.min(0.92, nextZ));
+            } else if (activeDrag.kind === 'prop') {
+                const isTrashable = (activeDrag.ref.type === 'box' && activeDrag.ref.opened) ||
+                                    (activeDrag.ref.type === 'sachet' && activeDrag.ref.torn);
+                const maxX = isTrashable ? 2.35 : 1.52;
+                activeDrag.ref.wx = Math.max(-1.52, Math.min(maxX, nextX));
+                activeDrag.ref.wz = Math.max(-0.92, Math.min(0.92, nextZ));
+            }
+        });
+
+        canvas.addEventListener('pointerup', (e) => {
+            const pt = getCanvasCoords(e);
+
+            if (activeDrag) {
+                if (canvas.hasPointerCapture(e.pointerId)) {
+                    canvas.releasePointerCapture(e.pointerId);
+                }
+
+                const drag = activeDrag;
+                activeDrag = null;
+
+                if (drag.kind === 'brick') {
+                    const distToCenter = Math.hypot(drag.ref.wx - 0, drag.ref.wz - (-0.05));
+                    if (!drag.moved || distToCenter < 0.45) {
+                        trySnapBrickOntoCat(drag.ref.brickId);
+                    }
+                    return;
+                }
+
+                if (drag.kind === 'prop') {
+                    const prop = drag.ref;
+                    const isTrashable = (prop.type === 'box' && prop.opened) || (prop.type === 'sachet' && prop.torn);
+
+                    if (isTrashable && (prop.wx > 1.72 || (pt.x >= trashHitRect.x && pt.x <= trashHitRect.x + trashHitRect.w && pt.y >= trashHitRect.y && pt.y <= trashHitRect.y + trashHitRect.h))) {
+                        sfxTrash();
+                        tableProps = tableProps.filter(p => p.id !== prop.id);
+                        trashedItems += 1;
+                        hudHint.textContent = 'Jeté dans la corbeille.';
+                        return;
+                    }
+
+                    if (!drag.moved) {
+                        if (prop.type === 'box' && !prop.opened) {
+                            spillBoxContentsOnTable();
+                        } else if (prop.type === 'booklet') {
+                            openSideBooklet();
+                        } else if (prop.type === 'sachet' && !prop.torn) {
+                            openSachetChoicePopup(prop.num);
+                        } else if (prop.type === 'sachet' && prop.torn) {
+                            hudHint.textContent = 'Sachet vide : glisse-le dans la corbeille à droite.';
+                        }
+                    }
+                    return;
+                }
+
+                if (drag.kind === 'camera' && !drag.moved && cameraMode === 'seated') {
+                    // Clic sur la lampe de bureau pour allumer / éteindre
+                    if (pt.x >= lampHitBounds.x && pt.x <= lampHitBounds.x + lampHitBounds.w &&
+                        pt.y >= lampHitBounds.y && pt.y <= lampHitBounds.y + lampHitBounds.h) {
+                        deskLampOn = !deskLampOn;
+                        sfxLampSwitch(deskLampOn);
+                        hudHint.textContent = deskLampOn ? '💡 Lampe de bureau allumée.' : '🌑 Lampe de bureau éteinte.';
+                        return;
+                    }
+
+                    if (modelHitBounds &&
+                        pt.x >= modelHitBounds.x && pt.x <= modelHitBounds.x + modelHitBounds.w &&
+                        pt.y >= modelHitBounds.y && pt.y <= modelHitBounds.y + modelHitBounds.h) {
+                        if (placedBrickIds.size === catBricks.length) {
+                            open360Inspector();
+                        } else if (selectedBrickId) {
+                            trySnapBrickOntoCat(selectedBrickId);
+                        }
+                    }
+                }
+            }
+        });
+
+        // ================= CAMÉRA & NOTICE LEGO RÉALISTE =================
+        const sitStandBtn = document.getElementById('sitStandBtn');
+
+        function sitAtTable() {
+            if (cameraMode === 'seated') return;
+            cameraMode = 'seated';
+            targetCamT = 1;
+            sfxChairSit();
+            sitStandBtn.textContent = '🚶 Reculer (vue pièce)';
+            hudHint.textContent = boxOpened
+                ? 'Glisse sur le bureau pour tourner à 360° • Clique sur la lampe pour l’allumer/éteindre.'
+                : 'Tape sur la boîte de Noël pour la déballer • Glisse pour tourner à 360°.';
+        }
+
+        function standUpFromTable() {
+            cameraMode = 'room';
+            targetCamT = 0;
+            sfxChairSit();
+            sitStandBtn.textContent = '🪑 S’asseoir à la table';
+            hudHint.textContent = 'Clique sur la chaise ou la table pour te réinstaller.';
+        }
+
+        sitStandBtn.addEventListener('click', () => {
+            if (cameraMode === 'room') sitAtTable();
+            else standUpFromTable();
+        });
+
+        const sideBookletPanel = document.getElementById('sideBookletPanel');
+        const manualDiagramCanvas = document.getElementById('manualDiagramCanvas');
+        const dctx = manualDiagramCanvas.getContext('2d');
+
+        function openSideBooklet() {
+            sfxPageTurn();
+            sideBookletPanel.classList.add('open');
+            renderSideBooklet();
+        }
+
+        document.getElementById('toggleBookBtn').addEventListener('click', () => {
+            if (sideBookletPanel.classList.contains('open')) {
+                sideBookletPanel.classList.remove('open');
+            } else {
+                openSideBooklet();
+            }
+        });
+
+        document.getElementById('closeSideBookBtn').addEventListener('click', () => {
+            sfxPageTurn();
+            sideBookletPanel.classList.remove('open');
+        });
+
+        document.getElementById('prevPageBtn').addEventListener('click', () => {
+            if (viewingManualStep > 1) {
+                viewingManualStep -= 1;
+                sfxPageTurn();
+                renderSideBooklet();
+            }
+        });
+
+        document.getElementById('nextPageBtn').addEventListener('click', () => {
+            if (viewingManualStep < 10) {
+                viewingManualStep += 1;
+                sfxPageTurn();
+                renderSideBooklet();
+            }
+        });
+
+        function renderSideBooklet() {
+            const info = stepsInfo[viewingManualStep - 1];
+            const activeStep = getActiveConstructionStep();
+            const nextReq = getNextRequiredBrick();
+
+            document.getElementById('bookBigNum').textContent = String(info.step);
+            document.getElementById('bookBagNum').textContent = String(info.sachet);
+            document.getElementById('bookFolioText').textContent = `p. ${info.step}/10`;
+            document.getElementById('prevPageBtn').disabled = viewingManualStep <= 1;
+            document.getElementById('nextPageBtn').disabled = viewingManualStep >= 10;
+
+            const statusTag = document.getElementById('bookStatusTag');
+            if (!nextReq || viewingManualStep < activeStep) {
+                statusTag.textContent = 'Validée ✓';
+                statusTag.className = 'book-status-tag done-step';
+            } else if (viewingManualStep === activeStep) {
+                statusTag.textContent = 'En cours';
+                statusTag.className = 'book-status-tag active-step';
+            } else {
+                statusTag.textContent = `Étape ${activeStep} d'abord`;
+                statusTag.className = 'book-status-tag locked-step';
+            }
+
+            document.getElementById('bookStepDesc').textContent = `${info.title} — ${info.desc}`;
+
+            const partsList = document.getElementById('bookPartsList');
+            partsList.innerHTML = '';
+            const stepBricks = catBricks.filter(b => b.step === viewingManualStep);
+            document.getElementById('bookPartsCount').textContent = `${stepBricks.length} pièces`;
+
+            stepBricks.forEach(b => {
+                const done = placedBrickIds.has(b.id);
+                const isNext = nextReq && nextReq.id === b.id;
+                const row = document.createElement('div');
+                row.className = `book-part-item ${isNext ? 'next-required' : ''}`;
+                row.innerHTML = `
+                    <span class="lego-part-qty">1×</span>
+                    <span style="display:inline-block; width:15px; height:11px; border-radius:2px; background:${b.color}; border:1px solid #0f172a; box-shadow: inset 0 2px 0 ${b.top};"></span>
+                    <span style="flex:1; text-decoration:${done ? 'line-through' : 'none'};">${b.order}. ${b.name}</span>
+                    <span>${done ? '✅' : (isNext ? '👉' : '⏳')}</span>
+                `;
+                partsList.appendChild(row);
+            });
+
+            drawRealisticLegoManualDiagram();
+        }
+
+        // Schéma isométrique réaliste façon livret LEGO (fond grille subtile, briques déjà posées en pastel, nouvelles briques vives avec flèches rouges de pose)
+        function drawRealisticLegoManualDiagram() {
+            const W = manualDiagramCanvas.width;
+            const H = manualDiagramCanvas.height;
+            dctx.clearRect(0, 0, W, H);
+
+            // Quadrillage technique léger façon notice officielle
+            dctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+            dctx.lineWidth = 1;
+            for (let gx = 0; gx < W; gx += 18) {
+                dctx.beginPath(); dctx.moveTo(gx, 0); dctx.lineTo(gx, H); dctx.stroke();
+            }
+            for (let gy = 0; gy < H; gy += 18) {
+                dctx.beginPath(); dctx.moveTo(0, gy); dctx.lineTo(W, gy); dctx.stroke();
+            }
+
+            const manualCam = {
+                eyeX: 1.55,
+                eyeY: 1.48,
+                eyeZ: 1.85,
+                lookX: 0,
+                lookY: 0.24,
+                lookZ: 0,
+                fov: 270
+            };
+
+            const studSize = 0.064;
+            const bricksUpToStep = catBricks.filter(b => b.step <= viewingManualStep);
+            bricksUpToStep.sort((a, b) => {
+                if (a.gz !== b.gz) return a.gz - b.gz;
+                const pA = projectPoint3D((a.gx + a.w / 2 - 4) * studSize, a.gz * studSize, (a.gy + a.d / 2 - 3) * studSize, manualCam, manualDiagramCanvas);
+                const pB = projectPoint3D((b.gx + b.w / 2 - 4) * studSize, b.gz * studSize, (b.gy + b.d / 2 - 3) * studSize, manualCam, manualDiagramCanvas);
+                return (pB ? pB.depth : 0) - (pA ? pA.depth : 0);
+            });
+
+            const nextReq = getNextRequiredBrick();
+
+            bricksUpToStep.forEach(b => {
+                const isNew = b.step === viewingManualStep;
+                const isNext = nextReq && nextReq.id === b.id;
+                const wx = (b.gx + b.w / 2 - 4) * studSize;
+                const wz = (b.gy + b.d / 2 - 3) * studSize;
+                const wy = (b.gz + (isNew ? 0.42 : 0)) * (studSize * 1.12);
+
+                dctx.save();
+                if (!isNew) dctx.globalAlpha = 0.72;
+                drawLegoBrick3D(wx, wy, wz, b, manualCam, {
+                    studSize,
+                    gCtx: dctx,
+                    targetCanvas: manualDiagramCanvas,
+                    skipShadow: isNew,
+                    isSelected: isNext
+                });
+                dctx.restore();
+
+                // Flèche rouge officielle LEGO pointant vers l'emplacement exact
+                if (isNew) {
+                    const pTop = projectPoint3D(wx, wy + b.h * studSize * 1.12 + 0.02, wz, manualCam, manualDiagramCanvas);
+                    const pTarget = projectPoint3D(wx, b.gz * studSize * 1.12 + 0.02, wz, manualCam, manualDiagramCanvas);
+                    if (pTop && pTarget) {
+                        dctx.save();
+                        dctx.strokeStyle = '#dc2626';
+                        dctx.fillStyle = '#dc2626';
+                        dctx.lineWidth = 2.0;
+                        dctx.beginPath();
+                        dctx.moveTo(pTop.x, pTop.y - 16);
+                        dctx.lineTo(pTop.x, pTop.y - 3);
+                        dctx.stroke();
+
+                        dctx.beginPath();
+                        dctx.moveTo(pTop.x, pTop.y - 1);
+                        dctx.lineTo(pTop.x - 4, pTop.y - 7);
+                        dctx.lineTo(pTop.x + 4, pTop.y - 7);
+                        dctx.closePath();
+                        dctx.fill();
+
+                        // Pastille numérotée blanche cerclée de rouge
+                        dctx.beginPath();
+                        dctx.arc(pTop.x + 11, pTop.y - 14, 7.5, 0, Math.PI * 2);
+                        dctx.fillStyle = '#ffffff';
+                        dctx.fill();
+                        dctx.strokeStyle = isNext ? '#dc2626' : '#0284c7';
+                        dctx.lineWidth = 1.5;
+                        dctx.stroke();
+
+                        dctx.fillStyle = '#0f172a';
+                        dctx.font = '800 8px "Plus Jakarta Sans"';
+                        dctx.textAlign = 'center';
+                        dctx.textBaseline = 'middle';
+                        dctx.fillText(String(b.order), pTop.x + 11, pTop.y - 13.5);
+                        dctx.restore();
+                    }
+                }
+            });
+        }
+
+        // ================= POPUP SACHET =================
+        const sachetChoicePop = document.getElementById('sachetChoicePop');
+
+        function openSachetChoicePopup(num) {
+            pendingSachetChoice = num;
+            document.getElementById('sachetPopTitle').textContent = `Sachet n°${num} / 5`;
+            document.getElementById('sachetPopDesc').textContent = `Ouvrir ce sachet pour verser les briques du chat sur le bureau, ou le reposer ?`;
+            sachetChoicePop.classList.add('open');
+        }
+
+        document.getElementById('putSachetBackBtn').addEventListener('click', () => {
+            sachetChoicePop.classList.remove('open');
+            pendingSachetChoice = null;
+        });
+
+        document.getElementById('openSachetNowBtn').addEventListener('click', () => {
+            if (pendingSachetChoice) {
+                const n = pendingSachetChoice;
+                sachetChoicePop.classList.remove('open');
+                pendingSachetChoice = null;
+                tearOpenSachet(n);
+            }
+        });
+
+        // ================= RENDU DU GRAND CHAT 3D & COFFRET LEGO RÉCOMPENSE =================
+        function drawCatModelOnTargetCanvas(targetCanvas, targetCtx, angleDeg, pitchDeg, zoomPct, showPedestal = true) {
+            const W = targetCanvas.width;
+            const H = targetCanvas.height;
+            targetCtx.clearRect(0, 0, W, H);
+
+            const rad = (angleDeg * Math.PI) / 180;
+            const pitchRad = (pitchDeg * Math.PI) / 180;
+            const baseDist = 2.95 / (zoomPct / 100);
+            const horizDist = Math.cos(pitchRad * 0.65) * baseDist;
+            const eyeY = Math.max(0.28, Math.sin(pitchRad * 0.65) * baseDist + 0.28);
+
+            const cam = {
+                eyeX: Math.sin(rad) * horizDist,
+                eyeY: eyeY,
+                eyeZ: Math.cos(rad) * horizDist,
+                lookX: 0,
+                lookY: 0.29,
+                lookZ: 0,
+                fov: Math.min(W, H) * 0.98
+            };
+
+            if (showPedestal) {
+                drawPoly3D(
+                    [[-0.56, -0.002, -0.34], [0.56, -0.002, -0.34], [0.56, -0.002, 0.34], [-0.56, -0.002, 0.34]],
+                    cam,
+                    'rgba(245, 158, 11, 0.14)',
+                    'rgba(253, 230, 138, 0.45)',
+                    1.5,
+                    targetCtx,
+                    targetCanvas
+                );
+            }
+
+            const studSize = 0.074;
+            const bricksToShow = placedBrickIds.size > 0
+                ? catBricks.filter(b => placedBrickIds.has(b.id))
+                : catBricks;
+
+            const sorted = [...bricksToShow].sort((a, b) => {
+                if (a.gz !== b.gz) return a.gz - b.gz;
+                const pA = projectPoint3D((a.gx + a.w / 2 - 4) * studSize, a.gz * studSize, (a.gy + a.d / 2 - 3) * studSize, cam, targetCanvas);
+                const pB = projectPoint3D((b.gx + b.w / 2 - 4) * studSize, b.gz * studSize, (b.gy + b.d / 2 - 3) * studSize, cam, targetCanvas);
+                return (pB ? pB.depth : 0) - (pA ? pA.depth : 0);
+            });
+
+            sorted.forEach(b => {
+                const wx = (b.gx + b.w / 2 - 4) * studSize;
+                const wz = (b.gy + b.d / 2 - 3) * studSize;
+                const wy = b.gz * (studSize * 1.12);
+                drawLegoBrick3D(wx, wy, wz, b, cam, {
+                    studSize,
+                    gCtx: targetCtx,
+                    targetCanvas: targetCanvas
+                });
+            });
+        }
+
+        function drawRewardLegoBoxOnTargetCanvas(targetCanvas, targetCtx, angleDeg, pitchDeg, zoomPct) {
+            const W = targetCanvas.width;
+            const H = targetCanvas.height;
+            targetCtx.clearRect(0, 0, W, H);
+
+            const rad = (angleDeg * Math.PI) / 180;
+            const pitchRad = (pitchDeg * Math.PI) / 180;
+            const baseDist = 2.55 / (zoomPct / 100);
+            const horizDist = Math.cos(pitchRad * 0.65) * baseDist;
+            const eyeY = Math.max(0.28, Math.sin(pitchRad * 0.65) * baseDist + 0.22);
+
+            const cam = {
+                eyeX: Math.sin(rad) * horizDist,
+                eyeY: eyeY,
+                eyeZ: Math.cos(rad) * horizDist,
+                lookX: 0,
+                lookY: 0.16,
+                lookZ: 0,
+                fov: Math.min(W, H) * 0.98
+            };
+
+            drawPoly3D(
+                [[-0.58, -0.002, -0.42], [0.58, -0.002, -0.42], [0.58, -0.002, 0.42], [-0.58, -0.002, 0.42]],
+                cam,
+                'rgba(244, 63, 94, 0.18)',
+                'rgba(254, 205, 211, 0.55)',
+                1.6,
+                targetCtx,
+                targetCanvas
+            );
+
+            const studSize = 0.088;
+            const sorted = [...rewardGiftBricks].sort((a, b) => {
+                if (a.gz !== b.gz) return a.gz - b.gz;
+                const pA = projectPoint3D((a.gx + a.w / 2 - 4) * studSize, a.gz * studSize, (a.gy + a.d / 2 - 3) * studSize, cam, targetCanvas);
+                const pB = projectPoint3D((b.gx + b.w / 2 - 4) * studSize, b.gz * studSize, (b.gy + b.d / 2 - 3) * studSize, cam, targetCanvas);
+                return (pB ? pB.depth : 0) - (pA ? pA.depth : 0);
+            });
+
+            sorted.forEach(b => {
+                const wx = (b.gx + b.w / 2 - 4) * studSize;
+                const wz = (b.gy + b.d / 2 - 3) * studSize;
+                const wy = b.gz * (studSize * 1.12);
+                drawLegoBrick3D(wx, wy, wz, b, cam, {
+                    studSize,
+                    gCtx: targetCtx,
+                    targetCanvas: targetCanvas
+                });
+            });
+
+            // Badge "LEGO" brillant au-dessus du coffret
+            const topBadge = projectPoint3D(0, 0.42, 0, cam, targetCanvas);
+            if (topBadge) {
+                targetCtx.save();
+                targetCtx.translate(topBadge.x, topBadge.y);
+                targetCtx.fillStyle = '#e3000b';
+                targetCtx.strokeStyle = '#facc15';
+                targetCtx.lineWidth = 3;
+                targetCtx.beginPath();
+                targetCtx.roundRect(-48, -18, 96, 36, 8);
+                targetCtx.fill();
+                targetCtx.stroke();
+
+                targetCtx.fillStyle = '#ffffff';
+                targetCtx.font = '800 20px "Fredoka"';
+                targetCtx.textAlign = 'center';
+                targetCtx.textBaseline = 'middle';
+                targetCtx.fillText('LEGO 🎁', 0, 1);
+                targetCtx.restore();
+            }
+        }
+
+        // ================= INSPECTEUR 360° & ZOOM =================
+        const inspector360Overlay = document.getElementById('inspector360Overlay');
+        const inspCanvasWrap = document.getElementById('inspCanvasWrap');
+        const inspector360Canvas = document.getElementById('inspector360Canvas');
+        const ictx = inspector360Canvas.getContext('2d');
+        const inspAngleSlider = document.getElementById('inspAngleSlider');
+        const inspPitchSlider = document.getElementById('inspPitchSlider');
+        const inspZoomSlider = document.getElementById('inspZoomSlider');
+
+        let inspAngleDeg = 28;
+        let inspPitchDeg = 66;
+        let inspZoomPct = 124;
+
+        function resize360Canvas() {
+            const r = inspCanvasWrap.getBoundingClientRect();
+            if (r.width > 0 && r.height > 0) {
+                inspector360Canvas.width = Math.round(r.width * Math.min(window.devicePixelRatio || 1, 2));
+                inspector360Canvas.height = Math.round(r.height * Math.min(window.devicePixelRatio || 1, 2));
+            }
+        }
+
+        function open360Inspector() {
+            inspector360Overlay.classList.add('open');
+            requestAnimationFrame(() => {
+                resize360Canvas();
+                renderInspector360();
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            if (inspector360Overlay.classList.contains('open')) {
+                resize360Canvas();
+                renderInspector360();
+            }
+        });
+
+        document.getElementById('launch360Btn').addEventListener('click', open360Inspector);
+        document.getElementById('close360OverlayBtn').addEventListener('click', () => {
+            inspector360Overlay.classList.remove('open');
+        });
+
+        function renderInspector360() {
+            drawCatModelOnTargetCanvas(inspector360Canvas, ictx, inspAngleDeg, inspPitchDeg, inspZoomPct, true);
+        }
+
+        inspAngleSlider.addEventListener('input', (e) => {
+            inspAngleDeg = Number(e.target.value);
+            document.getElementById('inspAngleText').textContent = `${inspAngleDeg}°`;
+            renderInspector360();
+        });
+
+        inspPitchSlider.addEventListener('input', (e) => {
+            inspPitchDeg = Number(e.target.value);
+            document.getElementById('inspPitchText').textContent = `${inspPitchDeg}°`;
+            renderInspector360();
+        });
+
+        inspZoomSlider.addEventListener('input', (e) => {
+            inspZoomPct = Number(e.target.value);
+            document.getElementById('inspZoomText').textContent = `${inspZoomPct}%`;
+            renderInspector360();
+        });
+
+        const activeInspPointers = new Map();
+        let drag360StartX = 0, drag360StartY = 0, drag360BaseDeg = 28, drag360BasePitch = 66;
+        let initialPinchDist = 0, initialPinchZoom = 124;
+
+        inspCanvasWrap.addEventListener('pointerdown', (e) => {
+            inspCanvasWrap.setPointerCapture(e.pointerId);
+            activeInspPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            if (activeInspPointers.size === 1) {
+                drag360StartX = e.clientX;
+                drag360StartY = e.clientY;
+                drag360BaseDeg = inspAngleDeg;
+                drag360BasePitch = inspPitchDeg;
+            } else if (activeInspPointers.size === 2) {
+                const pts = Array.from(activeInspPointers.values());
+                initialPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+                initialPinchZoom = inspZoomPct;
+            }
+        });
+
+        inspCanvasWrap.addEventListener('pointermove', (e) => {
+            if (!activeInspPointers.has(e.pointerId)) return;
+            activeInspPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            if (activeInspPointers.size === 2) {
+                const pts = Array.from(activeInspPointers.values());
+                const curDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                const ratio = curDist / initialPinchDist;
+                inspZoomPct = Math.round(Math.max(60, Math.min(240, initialPinchZoom * ratio)));
+                inspZoomSlider.value = inspZoomPct;
+                document.getElementById('inspZoomText').textContent = `${inspZoomPct}%`;
+                renderInspector360();
+                return;
+            }
+
+            if (activeInspPointers.size === 1) {
+                const dx = e.clientX - drag360StartX;
+                const dy = e.clientY - drag360StartY;
+                inspAngleDeg = ((Math.round(drag360BaseDeg - dx * 0.65) % 360) + 360) % 360;
+                inspPitchDeg = Math.round(Math.max(20, Math.min(150, drag360BasePitch + dy * 0.35)));
+
+                inspAngleSlider.value = inspAngleDeg;
+                inspPitchSlider.value = inspPitchDeg;
+                document.getElementById('inspAngleText').textContent = `${inspAngleDeg}°`;
+                document.getElementById('inspPitchText').textContent = `${inspPitchDeg}°`;
+                renderInspector360();
+            }
+        });
+
+        function clearInspPointer(e) {
+            activeInspPointers.delete(e.pointerId);
+            if (inspCanvasWrap.hasPointerCapture(e.pointerId)) {
+                inspCanvasWrap.releasePointerCapture(e.pointerId);
+            }
+            if (activeInspPointers.size === 1) {
+                const rem = Array.from(activeInspPointers.values())[0];
+                drag360StartX = rem.x;
+                drag360StartY = rem.y;
+                drag360BaseDeg = inspAngleDeg;
+                drag360BasePitch = inspPitchDeg;
+            }
+        }
+
+        inspCanvasWrap.addEventListener('pointerup', clearInspPointer);
+        inspCanvasWrap.addEventListener('pointercancel', clearInspPointer);
+
+        inspCanvasWrap.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            inspZoomPct = Math.max(60, Math.min(240, inspZoomPct - Math.sign(e.deltaY) * 12));
+            inspZoomSlider.value = inspZoomPct;
+            document.getElementById('inspZoomText').textContent = `${inspZoomPct}%`;
+            renderInspector360();
+        }, { passive: false });
+
+        // ================= RÉCAPITULATIF PLEIN ÉCRAN + TÉLÉCHARGEMENTS DIRECTS (PHOTO PNG & FICHE PNG) =================
+        const recapModalOverlay = document.getElementById('recapModalOverlay');
+        const recapSnapshotCanvas = document.getElementById('recapSnapshotCanvas');
+        const rctx = recapSnapshotCanvas.getContext('2d');
+
+        function formatBuildDuration(ms) {
+            if (!ms || ms < 0) return 'Ensemble';
+            const totalSec = Math.max(1, Math.round(ms / 1000));
+            const min = Math.floor(totalSec / 60);
+            const sec = totalSec % 60;
+            return min > 0 ? `${min} min ${sec < 10 ? '0' : ''}${sec} s` : `${sec} s`;
+        }
+
+        function openRecapModal() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+            document.getElementById('recapDateMeta').textContent = `Réalisé le ${dateStr}`;
+
+            document.getElementById('recapBricksVal').textContent = `${placedBrickIds.size} / ${catBricks.length}`;
+            document.getElementById('recapSachetsVal').textContent = `${openedSachets.size} / 5`;
+            const elapsed = buildStartTime ? ((buildFinishTime || Date.now()) - buildStartTime) : null;
+            document.getElementById('recapDurationVal').textContent = formatBuildDuration(elapsed);
+            document.getElementById('recapTrashVal').textContent = `${trashedItems} emballage${trashedItems > 1 ? 's' : ''}`;
+
+            const stepsListEl = document.getElementById('recapStepsList');
+            stepsListEl.innerHTML = '';
+            stepsInfo.forEach(s => {
+                const stepDone = catBricks.filter(b => b.step === s.step).every(b => placedBrickIds.has(b.id));
+                const div = document.createElement('div');
+                div.className = 'recap-step-chip';
+                div.innerHTML = `
+                    <span>${s.step}. ${s.title}</span>
+                    <span>${stepDone ? '✅' : '⏳'}</span>
+                `;
+                stepsListEl.appendChild(div);
+            });
+
+            drawCatModelOnTargetCanvas(recapSnapshotCanvas, rctx, 26, 65, 124, false);
+            recapModalOverlay.classList.add('open');
+        }
+
+        document.getElementById('launchRecapBtn').addEventListener('click', openRecapModal);
+        document.getElementById('barRecapBtn').addEventListener('click', openRecapModal);
+        document.getElementById('inspOpenRecapBtn').addEventListener('click', () => {
+            inspector360Overlay.classList.remove('open');
+            openRecapModal();
+        });
+
+        document.getElementById('closeRecapModalBtn').addEventListener('click', () => {
+            recapModalOverlay.classList.remove('open');
+        });
+
+        document.getElementById('recapTo360Btn').addEventListener('click', () => {
+            recapModalOverlay.classList.remove('open');
+            open360Inspector();
+        });
+
+        function triggerBlobDownload(dataUrl, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Option 1 : Télécharger uniquement la photo HD du chat terminé (PNG)
+        document.getElementById('downloadPhotoBtn').addEventListener('click', () => {
+            const photoCanvas = document.createElement('canvas');
+            photoCanvas.width = 900;
+            photoCanvas.height = 900;
+            const pctx = photoCanvas.getContext('2d');
+
+            const bg = pctx.createRadialGradient(450, 400, 60, 450, 450, 520);
+            bg.addColorStop(0, '#fffbeb');
+            bg.addColorStop(0.65, '#fef3c7');
+            bg.addColorStop(1, '#fde68a');
+            pctx.fillStyle = bg;
+            pctx.fillRect(0, 0, 900, 900);
+
+            drawCatModelOnTargetCanvas(photoCanvas, pctx, 26, 65, 128, true);
+
+            pctx.fillStyle = '#991b1b';
+            pctx.font = '700 28px "Fredoka", sans-serif';
+            pctx.textAlign = 'center';
+            pctx.fillText('Grand Chat de Noël LEGO • Case n°16', 450, 74);
+
+            pctx.fillStyle = '#881337';
+            pctx.font = '700 34px "Dancing Script", cursive';
+            pctx.fillText('Joyeux Noël, mon petit cœur de beurre ❤️', 450, 845);
+
+            triggerBlobDownload(photoCanvas.toDataURL('image/png'), 'Photo-Chat-Noel-LEGO-Case16.png');
+        });
+
+        // Option 2 : Télécharger la fiche récapitulative complète (image haute résolution téléchargeable directement sans boîte d'impression)
+        document.getElementById('downloadRecapCardBtn').addEventListener('click', () => {
+            const out = document.createElement('canvas');
+            out.width = 1200;
+            out.height = 1520;
+            const octx = out.getContext('2d');
+
+            // Fond papier crème
+            octx.fillStyle = '#fffdf9';
+            octx.fillRect(0, 0, 1200, 1520);
+
+            // Bandeau supérieur
+            const hdrGrad = octx.createLinearGradient(0, 0, 1200, 0);
+            hdrGrad.addColorStop(0, '#14532d');
+            hdrGrad.addColorStop(0.55, '#166534');
+            hdrGrad.addColorStop(1, '#991b1b');
+            octx.fillStyle = hdrGrad;
+            octx.fillRect(0, 0, 1200, 145);
+            octx.fillStyle = '#facc15';
+            octx.fillRect(0, 145, 1200, 6);
+
+            octx.fillStyle = '#fde68a';
+            octx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+            octx.fillText('TRACE DE CONSTRUCTION • CASE N°16', 54, 52);
+
+            octx.fillStyle = '#ffffff';
+            octx.font = '700 40px "Fredoka", sans-serif';
+            octx.fillText('Récapitulatif • Grand Chat de Noël LEGO', 54, 106);
+
+            // Encadré principal rendu + message
+            octx.fillStyle = '#ffffff';
+            octx.strokeStyle = '#e7d8be';
+            octx.lineWidth = 3;
+            octx.beginPath();
+            octx.roundRect(54, 185, 1092, 390, 24);
+            octx.fill();
+            octx.stroke();
+
+            // Vignette du chat
+            const snapBox = document.createElement('canvas');
+            snapBox.width = 360;
+            snapBox.height = 330;
+            const sctx = snapBox.getContext('2d');
+            sctx.fillStyle = '#fef3c7';
+            sctx.fillRect(0, 0, 360, 330);
+            drawCatModelOnTargetCanvas(snapBox, sctx, 26, 65, 126, false);
+            octx.drawImage(snapBox, 82, 215);
+
+            octx.fillStyle = '#166534';
+            octx.font = '800 19px "Plus Jakarta Sans", sans-serif';
+            octx.fillText('✅ CONSTRUCTION TERMINÉE • 10 / 10 ÉTAPES', 475, 245);
+
+            octx.fillStyle = '#1c1917';
+            octx.font = '700 34px "Fredoka", sans-serif';
+            octx.fillText('Chat Roux & Blanc • Édition Noël', 475, 298);
+
+            octx.fillStyle = '#9f1239';
+            octx.font = '700 32px "Dancing Script", cursive';
+            octx.fillText('« Pour que tu aies toujours un petit compagnon', 475, 362);
+            octx.fillText('tout doux à tes côtés, même à distance. »', 475, 404);
+
+            const dateStr = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+            octx.fillStyle = '#57534e';
+            octx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+            octx.fillText(`Réalisé le ${dateStr}`, 475, 475);
+
+            // 4 cartes de statistiques
+            const elapsed = buildStartTime ? ((buildFinishTime || Date.now()) - buildStartTime) : null;
+            const stats = [
+                { lbl: 'Briques posées', val: `${placedBrickIds.size} / ${catBricks.length}` },
+                { lbl: 'Sachets ouverts', val: `${openedSachets.size} / 5` },
+                { lbl: 'Temps de montage', val: formatBuildDuration(elapsed) },
+                { lbl: 'Bureau rangé', val: `${trashedItems} emballage${trashedItems > 1 ? 's' : ''}` }
+            ];
+            stats.forEach((st, idx) => {
+                const bx = 54 + idx * 278;
+                octx.fillStyle = '#ffffff';
+                octx.strokeStyle = '#e7d8be';
+                octx.lineWidth = 2.5;
+                octx.beginPath();
+                octx.roundRect(bx, 605, 258, 120, 18);
+                octx.fill();
+                octx.stroke();
+
+                octx.fillStyle = '#78716c';
+                octx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+                octx.fillText(st.lbl, bx + 22, 650);
+
+                octx.fillStyle = '#1c1917';
+                octx.font = '700 28px "Fredoka", sans-serif';
+                octx.fillText(st.val, bx + 22, 695);
+            });
+
+            // Liste des 10 étapes
+            octx.fillStyle = '#ffffff';
+            octx.strokeStyle = '#e7d8be';
+            octx.beginPath();
+            octx.roundRect(54, 755, 1092, 340, 20);
+            octx.fill();
+            octx.stroke();
+
+            octx.fillStyle = '#14532d';
+            octx.font = '700 24px "Fredoka", sans-serif';
+            octx.fillText('📖 Étapes de la notice validées', 82, 802);
+
+            stepsInfo.forEach((s, i) => {
+                const col = i % 2;
+                const row = Math.floor(i / 2);
+                const sx = 82 + col * 525;
+                const sy = 842 + row * 48;
+                octx.fillStyle = '#faf6eb';
+                octx.beginPath();
+                octx.roundRect(sx, sy - 26, 505, 38, 10);
+                octx.fill();
+
+                octx.fillStyle = '#1c1917';
+                octx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+                octx.fillText(`${s.step}. ${s.title}`, sx + 14, sy - 1);
+                octx.fillText('✅', sx + 468, sy - 1);
+            });
+
+            // Encadré Récompense & Mot doux final
+            octx.fillStyle = '#fff1f2';
+            octx.strokeStyle = '#fda4af';
+            octx.beginPath();
+            octx.roundRect(54, 1125, 1092, 125, 18);
+            octx.fill();
+            octx.stroke();
+
+            octx.fillStyle = '#9f1239';
+            octx.font = '700 23px "Fredoka", sans-serif';
+            octx.fillText('🎁 Récompense débloquée : Un véritable set LEGO en cadeau !', 82, 1170);
+
+            octx.fillStyle = '#4c0519';
+            octx.font = '600 19px "Plus Jakarta Sans", sans-serif';
+            octx.fillText('Parce que tu as monté ce chat brique par brique, un vrai coffret LEGO t’attend rien que pour toi.', 82, 1212);
+
+            octx.fillStyle = '#292524';
+            octx.font = '600 19px "Plus Jakarta Sans", sans-serif';
+            octx.fillText('Chaque brique posée ressemble à tous ces moments simples et précieux qu’on partage ensemble.', 54, 1310);
+
+            octx.fillStyle = '#881337';
+            octx.font = '700 40px "Dancing Script", cursive';
+            octx.textAlign = 'right';
+            octx.fillText('Joyeux Noël, mon petit cœur de beurre ❤️', 1140, 1445);
+
+            triggerBlobDownload(out.toDataURL('image/png'), 'Fiche-Recapitulative-Chat-Noel-LEGO-Case16.png');
+        });
+
+        // ================= CADEAU & RESET =================
+        document.getElementById('giftBoxTrigger').addEventListener('click', () => {
+            sfxGiftOpen();
+            document.getElementById('giftBoxTrigger').classList.add('unwrapping');
+            setTimeout(() => {
+                giftUnwrapped = true;
+                document.getElementById('giftOverlay').classList.add('hidden');
+                document.getElementById('roomFloatingBar').style.display = 'flex';
+                initTableWithClosedBox();
+                hudHint.textContent = 'Clique sur la chaise ou la table pour t’asseoir et commencer ton chat de Noël.';
+            }, 500);
+        });
+
+        document.getElementById('soundToggle').addEventListener('click', (e) => {
+            soundEnabled = !soundEnabled;
+            e.target.classList.toggle('active', soundEnabled);
+            e.target.textContent = soundEnabled ? '🔊 Son' : '🔇 Muet';
+            if (soundEnabled) getAudio();
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            giftUnwrapped = false;
+            boxOpened = false;
+            welcomeGuideShown = false;
+            deskLampOn = true;
+            buildStartTime = null;
+            buildFinishTime = null;
+            trashedItems = 0;
+            viewingManualStep = 1;
+            openedSachets = new Set();
+            placedBrickIds = new Set();
+            selectedBrickId = null;
+            cameraMode = 'room';
+            camT = 0;
+            targetCamT = 0;
+            orbitYawDeg = 0;
+            orbitPitch = 1.44;
+            roomZoomFactor = 1.0;
+            tableProps = [];
+            looseBricksOnTable = [];
+
+            closeDiscoveryOverlay();
+            document.getElementById('welcomeGuideOverlay').classList.remove('open');
+            sideBookletPanel.classList.remove('open');
+            sachetChoicePop.classList.remove('open');
+            document.getElementById('finishToast').classList.remove('visible');
+            document.getElementById('barRecapBtn').style.display = 'none';
+            inspector360Overlay.classList.remove('open');
+            recapModalOverlay.classList.remove('open');
+            document.getElementById('roomFloatingBar').style.display = 'none';
+            sitStandBtn.textContent = '🪑 S’asseoir à la table';
+
+            document.getElementById('giftBoxTrigger').classList.remove('unwrapping');
+            document.getElementById('giftOverlay').classList.remove('hidden');
+            hudHint.textContent = 'Déballe ton cadeau de Noël pour entrer dans la pièce';
+        });
+
+        requestAnimationFrame(renderRoomAndTableScene);
+    </script>
+</body>
+</html>
