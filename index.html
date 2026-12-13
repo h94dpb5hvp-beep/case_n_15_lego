@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Case n°16 • Grand Chat de Noël LEGO 3D</title>
+    <title>Case n°15 • Grand Chat de Noël LEGO 3D</title>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -1379,7 +1379,7 @@
 </head>
 <body>
     <header class="hud-bar">
-        <span class="hud-badge">CASE 16 • NOËL</span>
+        <span class="hud-badge">CASE 15 • NOËL</span>
         <div class="hud-hint" id="hudHint">Déballe ton cadeau de Noël pour entrer dans la pièce</div>
         <div class="hud-btns">
             <button type="button" class="hud-btn active" id="soundToggle">🔊 Son</button>
@@ -1390,7 +1390,7 @@
     <div class="viewport-stage">
         <!-- ÉTAPE 0 : CADEAU DE NOËL -->
         <section class="gift-overlay" id="giftOverlay">
-            <h1 class="gift-title">Case n°16 • Grand Chat de Noël LEGO</h1>
+            <h1 class="gift-title">Case n°15 • Grand Chat de Noël LEGO</h1>
             <p class="gift-sub">Un chat réaliste en briques avec son bonnet de Noël à monter sur ton bureau (5 sachets • 10 pages).</p>
             <div class="gift-box-3d" id="giftBoxTrigger">
                 <div class="gift-bow">🐱</div>
@@ -1509,7 +1509,7 @@
     <!-- ANIMATION "OBJET DÉCOUVERT" (CHAT TERMINÉ OU CADEAU LEGO RÉCOMPENSE) -->
     <section class="discovery-overlay" id="discoveryOverlay">
         <div class="discovery-sunburst"></div>
-        <div class="discovery-badge" id="discoveryBadge">✨ Nouvel objet découvert • Case n°16</div>
+        <div class="discovery-badge" id="discoveryBadge">✨ Nouvel objet découvert • Case n°15</div>
         <h2 class="discovery-title" id="discoveryTitle">Grand Chat de Noël LEGO</h2>
         <p class="discovery-sub" id="discoverySub">
             Toutes les 30 briques des 5 sachets sont assemblées : ton compagnon de Noël est prêt !
@@ -1565,7 +1565,7 @@
         <div class="recap-card">
             <div class="recap-header">
                 <div>
-                    <div class="recap-header-kicker">Trace de construction • Case n°16</div>
+                    <div class="recap-header-kicker">Trace de construction • Case n°15</div>
                     <h2>Récapitulatif • Grand Chat de Noël LEGO</h2>
                 </div>
                 <button type="button" class="recap-close-btn" id="closeRecapModalBtn">✕ Fermer</button>
@@ -2716,7 +2716,7 @@
             discoveryOverlay.classList.toggle('reward-theme', isReward);
             document.getElementById('discoveryBadge').textContent = isReward
                 ? '🎁 Récompense débloquée • Cadeau réel'
-                : '✨ Nouvel objet découvert • Case n°16';
+                : '✨ Nouvel objet découvert • Case n°15';
             document.getElementById('discoveryTitle').textContent = isReward
                 ? 'Ton vrai Coffret LEGO en cadeau !'
                 : 'Grand Chat de Noël LEGO';
@@ -3685,13 +3685,13 @@
             pctx.fillStyle = '#991b1b';
             pctx.font = '700 28px "Fredoka", sans-serif';
             pctx.textAlign = 'center';
-            pctx.fillText('Grand Chat de Noël LEGO • Case n°16', 450, 74);
+            pctx.fillText('Grand Chat de Noël LEGO • Case n°15', 450, 74);
 
             pctx.fillStyle = '#881337';
             pctx.font = '700 34px "Dancing Script", cursive';
             pctx.fillText('Joyeux Noël, mon petit cœur de beurre ❤️', 450, 845);
 
-            triggerBlobDownload(photoCanvas.toDataURL('image/png'), 'Photo-Chat-Noel-LEGO-Case16.png');
+            triggerBlobDownload(photoCanvas.toDataURL('image/png'), 'Photo-Chat-Noel-LEGO-Case15.png');
         });
 
         // Option 2 : Télécharger la fiche récapitulative complète (image haute résolution téléchargeable directement sans boîte d'impression)
@@ -3717,7 +3717,7 @@
 
             octx.fillStyle = '#fde68a';
             octx.font = '800 18px "Plus Jakarta Sans", sans-serif';
-            octx.fillText('TRACE DE CONSTRUCTION • CASE N°16', 54, 52);
+            octx.fillText('TRACE DE CONSTRUCTION • CASE N°15', 54, 52);
 
             octx.fillStyle = '#ffffff';
             octx.font = '700 40px "Fredoka", sans-serif';
@@ -3840,7 +3840,7 @@
             octx.textAlign = 'right';
             octx.fillText('Joyeux Noël, mon petit cœur de beurre ❤️', 1140, 1445);
 
-            triggerBlobDownload(out.toDataURL('image/png'), 'Fiche-Recapitulative-Chat-Noel-LEGO-Case16.png');
+            triggerBlobDownload(out.toDataURL('image/png'), 'Fiche-Recapitulative-Chat-Noel-LEGO-Case15.png');
         });
 
         // ================= CADEAU & RESET =================
